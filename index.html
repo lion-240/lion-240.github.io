@@ -75,16 +75,8 @@ img{display:block;max-width:100%}
 #wel h2 svg{width:.8em;height:.72em;vertical-align:.02em;margin-left:.08em;animation:beat 1.2s ease-in-out infinite}
 @keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.22)}30%{transform:scale(.96)}45%{transform:scale(1.12)}}
 #wel p{margin:6px 0 16px;font-size:13.5px;color:var(--sub)}
-#boot{cursor:pointer}
-.wbar2{width:150px;height:8px;margin:0 auto;border:var(--line);border-radius:99px;background:#fff;overflow:hidden}
-.wbar2 i{display:block;height:100%;width:0;background:var(--pink)}
-#boot.wel .wbar2 i{animation:wfill 1.9s linear .2s forwards}
-@keyframes wfill{to{width:100%}}
-#wel .skip{margin:8px 0 0;font:italic 700 11.5px "Montserrat";color:var(--sub)}
-#wel img{animation:logoin .6s cubic-bezier(.2,1.5,.4,1) both}
-#wel h2{animation:logoin .5s cubic-bezier(.2,1.5,.4,1) .12s both}
-@keyframes logoin{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
-.snote{font-size:13px!important;color:var(--ink)!important}
+#enter{border:var(--line);background:var(--pink);border-radius:99px;padding:8px 30px;font:italic 800 16px "Montserrat";box-shadow:3px 3px 0 var(--ink)}
+#enter:active,#enter.down{box-shadow:0 0 0 var(--ink)}
 .fly{position:absolute;bottom:40px;width:20px;opacity:0;animation:fly 2.4s ease-in var(--d) infinite}
 @keyframes fly{0%{opacity:0;transform:translateY(0) scale(.6)}20%{opacity:1}100%{opacity:0;transform:translateY(-120px) scale(1.1) rotate(var(--r))}}
 </style>
@@ -109,8 +101,7 @@ img{display:block;max-width:100%}
       <img src="img/logo.png" width="1400" height="451" alt="">
       <h2>Welcome<svg viewBox="0.6 1.2 22.8 20.6"><use href="#hp" fill="#ef7fa6" stroke="#1d1d1f" stroke-width="1.5" stroke-linejoin="round"/></svg></h2>
       <p>LION240 のポートフォリオへようこそ</p>
-      <div class="wbar2"><i id="wbar"></i></div>
-      <p class="skip">タップでスキップ</p>
+      <button id="enter" class="press">ENTER ♡</button>
     </div>
   </div>
 </div>
@@ -160,14 +151,6 @@ main{position:relative}main>section,main>footer{position:relative;z-index:1}
 .hero h1{font-size:clamp(34px,5.4vw,58px);padding:0 .08em .06em;display:flex;flex-direction:column;align-items:center}
 .hero h1 span{white-space:nowrap}
 .hlogo{width:min(620px,92%);height:auto;margin:0 auto}
-/* 入り口が閉じたあと、ロゴ → アイコンの順にポンポン出てくる */
-.hlogo,.desk .ico{opacity:0}
-body.ready .hlogo{animation:hpop .7s cubic-bezier(.2,1.5,.4,1) forwards}
-body.ready .desk .ico{animation:hpop .5s cubic-bezier(.2,1.6,.4,1) forwards}
-body.ready .desk .ico:nth-child(1){animation-delay:.35s}body.ready .desk .ico:nth-child(2){animation-delay:.45s}
-body.ready .desk .ico:nth-child(3){animation-delay:.55s}body.ready .desk .ico:nth-child(4){animation-delay:.65s}
-@keyframes hpop{0%{opacity:0;transform:scale(.4) translateY(20px)}60%{opacity:1}100%{opacity:1}}
-@media (prefers-reduced-motion:reduce){.hlogo,.desk .ico{opacity:1}}
 .desk{display:flex;justify-content:center;flex-wrap:wrap;gap:clamp(10px,3vw,30px);margin-top:clamp(20px,3.5vw,34px)}
 .ico{display:grid;justify-items:center;gap:6px;width:96px;padding:10px 4px 8px;border-radius:14px;border:1.5px solid transparent}
 .ico:hover{background:rgba(255,255,255,.75);border-color:var(--ink)}
@@ -443,7 +426,7 @@ footer{text-align:center;font:italic 700 13px "Montserrat";color:var(--sub);padd
 
 
 
-<script defer src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
 <script>
 {
 const QR={a:{name:"me:mo",url:"https://lion-240.github.io/memo/"}};
@@ -566,8 +549,8 @@ const tick=()=>{const d=new Date();clock.textContent=`${d.getHours()}:${String(d
 var io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('on');io.unobserve(x.target)}}),{threshold:.08});
 const boot=document.getElementById('boot'),hfill=document.getElementById('hfill'),pct=document.getElementById('pct'),bheart=document.getElementById('bheart'),ldots=document.getElementById('ldots');
 const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
-var opened=false,autoT=0;
-const open=()=>{if(opened)return;opened=true;clearTimeout(autoT);boot.classList.add('out');setTimeout(()=>{document.body.classList.add('ready');popSeq()},reduce?0:300);setTimeout(()=>{document.querySelectorAll('.pop').forEach(el=>io.observe(el))},250)};
+var opened=false;
+const open=()=>{if(opened)return;opened=true;boot.classList.add('out');setTimeout(()=>{document.querySelectorAll('.pop').forEach(el=>io.observe(el))},250)};
 /* ローディングの音：ハートが満ちるにつれて「ぽこ」の音が上がっていく → いっぱいで「きらん」 */
 const getAC=()=>{try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();return ac}catch(e){return null}};
 const tone=(f,at,len,vol,type)=>{const c=ac,o=c.createOscillator(),g=c.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f,at);o.frequency.exponentialRampToValueAtTime(f*1.04,at+len*.4);g.gain.setValueAtTime(.0001,at);g.gain.exponentialRampToValueAtTime(vol,at+.008);g.gain.exponentialRampToValueAtTime(.0001,at+len);o.connect(g).connect(c.destination);o.start(at);o.stop(at+len+.02)};
@@ -580,27 +563,16 @@ if(soundOn){const c=getAC();if(c&&c.state==='suspended')c.resume().catch(()=>{})
 const snote=document.getElementById('snote');
 setTimeout(()=>{if(soundOn&&!opened&&!(ac&&ac.state==='running'))snote.classList.add('on')},500);
 const unlock=()=>{const c=getAC();if(c&&c.state!=='running')c.resume().then(()=>snote.classList.remove('on')).catch(()=>{})};
-['pointerdown','touchend','click','keydown'].forEach(t=>document.addEventListener(t,unlock,{capture:true,passive:true}));
-/* ロゴとアイコンが出てくるときの「ぽん、ぽん」 */
-const popSeq=()=>{if(!playing())return;const t=ac.currentTime+.02;[[659.25,0],[880,.35],[987.77,.45],[1174.66,.55],[1318.51,.65]].forEach(([f,d])=>{tone(f,t+d,.14,.13);tone(f*2,t+d,.06,.03,'triangle')})};
+boot.addEventListener('pointerdown',unlock);document.addEventListener('keydown',unlock,{once:true});
 let lastStep=-1;
-const welcome=()=>{boot.classList.add('wel');kiran();autoT=setTimeout(()=>{sparkle();open()},reduce?900:2200)};
-/* 入り口のどこかをタップ：音がONになり、Welcome中ならすぐ入れる */
-boot.addEventListener('click',()=>{unlock();if(boot.classList.contains('wel')){sparkle();setTimeout(open,reduce?0:200)}});
+const welcome=()=>{boot.classList.add('wel');kiran();setTimeout(()=>document.getElementById('enter').focus({preventScroll:true}),100)};
+document.getElementById('enter').addEventListener('click',e=>{e.stopPropagation();unlock();sparkle();setTimeout(open,reduce?0:280)});
 const dur=reduce?300:2600,t0=performance.now();
 const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
-/* ローディングの進み：時計の時間で計算。画面の描きかえが止まっても、タイマーでも進めるので途中で止まらない */
-let filled=false;
-const step=()=>{if(filled)return;const now=performance.now(),t=Math.max(0,Math.min(1,(now-t0)/dur)),p=Math.round(ease(t)*100);
-  try{hfill.setAttribute('y',(21.5-20*ease(t)).toFixed(2));pct.textContent=p;ldots.textContent='.'.repeat(1+Math.floor((now-t0)/350)%3);
-    const k=Math.min(9,Math.floor(p/10));if(k>lastStep&&p>0){lastStep=k;try{poko(k)}catch(e){}}}catch(e){}
-  if(t<1){requestAnimationFrame(step)}else{filled=true;clearInterval(stepT);bheart.classList.add('full');setTimeout(welcome,650)}};
-const stepT=setInterval(step,120);
+const step=now=>{const t=Math.min(1,(now-t0)/dur),p=Math.round(ease(t)*100);
+  hfill.setAttribute('y',(21.5-20*ease(t)).toFixed(2));pct.textContent=p;const k=Math.min(9,Math.floor(p/10));if(k>lastStep&&p>0){lastStep=k;poko(k)}ldots.textContent='.'.repeat(1+Math.floor((now-t0)/350)%3);
+  if(t<1)requestAnimationFrame(step);else{bheart.classList.add('full');setTimeout(welcome,650)}};
 requestAnimationFrame(step);
-/* 念のため：何があっても8秒たったらサイトに入れる */
-setTimeout(()=>{if(!opened)open()},8000);
-/* 「戻る」で戻ってきたときは、ローディングを出さずにそのまま見せる */
-addEventListener('pageshow',e=>{if(e.persisted&&!opened)open()});
 }
 </script>
 </body>
