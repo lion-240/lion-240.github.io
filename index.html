@@ -113,7 +113,7 @@ img{display:block;max-width:100%}
     <span class="nm en">LION240 PORTFOLIO</span>
     <nav class="mi" aria-label="ページ内メニュー"><a href="#pickup">Pick up</a><a href="#works">Works</a><a href="#profile">Profile</a></nav>
     <div class="r"><span id="clock">--:--</span><button id="snd" class="press" aria-pressed="true">♪ ON</button></div>
-    <div class="pophint" id="hello"><div class="tbar"><span class="dots"><svg><use href="#h"/></svg><svg><use href="#hl"/></svg><svg><use href="#hw"/></svg></span><span class="tt">hello.txt</span><span class="sq"></span></div><p><b class="en">Hello</b> <svg class="hrt"><use href="#h"/></svg><br>LION240 のポートフォリオへようこそ。気になる作品を押すと、アプリがそのまま開きます。</p></div>
+    <div class="pophint" id="hello"><div class="tbar"><span class="dots"><svg><use href="#h"/></svg><svg><use href="#hl"/></svg><svg><use href="#hw"/></svg></span><span class="tt">hello.txt</span><span class="sq"></span></div><p><b class="en">Hello</b> <svg class="hrt"><use href="#h"/></svg><br><span data-t="hello">LION240 のポートフォリオへようこそ。気になる作品を押すと、アプリがそのまま開きます。</span></p></div>
   </div>
 </header>
 
@@ -244,26 +244,26 @@ a.win:hover .hov,a.win:focus-visible .hov{opacity:1}
         <div class="info">
           <span class="tag">#APP</span>
           <h4>me:mo</h4>
-          <p class="sub">ミーモ ／ 女性版・男性版</p>
-          <p class="catch">昨日より、<br>ちょっと自分を好きになる。</p>
-          <p class="d">コスメの使用期限と、顔の記録をひとつに。誰にも見せずに、こっそり自分磨きを応援するアプリです。</p>
+          <p class="sub" data-t="pickupSub">ミーモ ／ 女性版・男性版</p>
+          <p class="catch" data-t="pickupCatch">昨日より、<br>ちょっと自分を好きになる。</p>
+          <p class="d" data-t="pickupText">コスメの使用期限と、顔の記録をひとつに。誰にも見せずに、こっそり自分磨きを応援するアプリです。</p>
           <svg class="star" style="right:6px;top:4px;transform:rotate(14deg)" viewBox="0 0 100 100"><use href="#st" fill="#fff4cf" stroke="#1d1d1f" stroke-width="5"/></svg>
         </div>
       </div>
       <div class="steps" id="read">
         <div class="step">
-          <h5><i>STEP 1</i>アプリの説明資料<small>全4ページ</small></h5>
+          <h5><i>STEP 1</i><span data-t="step1Title">アプリの説明資料</span><small data-t="step1Small">全4ページ</small></h5>
           <div class="sl">
             <div class="slides" id="slides" tabindex="0" aria-label="me:mo の説明スライド"></div>
             <button class="arw p press" id="prev" aria-label="前のページ">‹</button>
             <button class="arw n press" id="next" aria-label="次のページ">›</button>
           </div>
           <div class="sdots" id="sdots"></div>
-          <a class="btn press" href="https://lion-240.github.io/memo-slides/" target="_blank" rel="noopener">資料を大きく見る・PDFで保存 ↗</a>
-          <p class="read-ok" id="readok"><svg class="hrt"><use href="#hl"/></svg>矢印を押すと、次のページに進みます</p>
+          <a class="btn press" href="https://lion-240.github.io/memo-slides/" target="_blank" rel="noopener"><span data-t="slidesButton">資料を大きく見る・PDFで保存</span> ↗</a>
+          <p class="read-ok" id="readok"><svg class="hrt"><use href="#hl"/></svg><span data-t="slidesHint">矢印を押すと、次のページに進みます</span></p>
         </div>
         <div class="step">
-          <h5><i>STEP 2</i>アプリを使ってみる<small>スマホでの利用をおすすめします</small></h5>
+          <h5><i>STEP 2</i><span data-t="step2Title">アプリを使ってみる</span><small data-t="step2Small">スマホでの利用をおすすめします</small></h5>
           <div class="apps">
             <div class="app w"><img src="img/memo/icon-w.png" alt=""><div><b>for WOMEN</b><span>女性版</span></div>
               <div class="row"><a class="btn main press" href="https://lion-240.github.io/memo/women/" target="_blank" rel="noopener">アプリを開く ↗</a><button class="btn qr press" data-qr="w">QR</button></div></div>
@@ -303,7 +303,7 @@ a.win:hover .hov,a.win:focus-visible .hov{opacity:1}
 </style>
 <section class="works" id="works">
   <div class="wrap">
-    <div class="sec pop"><h2 class="logo" aria-label="Works">Works</h2><p><svg class="hrt"><use href="#h"/></svg>カードを押すと、アプリがそのまま開きます<svg class="hrt"><use href="#h"/></svg></p></div>
+    <div class="sec pop"><h2 class="logo" aria-label="Works">Works</h2><p><svg class="hrt"><use href="#h"/></svg><span data-t="worksLead">カードを押すと、アプリがそのまま開きます</span><svg class="hrt"><use href="#h"/></svg></p></div>
     <nav class="cats" id="cats" aria-label="作品の種類"></nav>
     <div id="sections"></div>
   </div>
@@ -340,9 +340,9 @@ footer{text-align:center;font:italic 700 13px "Montserrat";color:var(--sub);padd
         <div>
           <p class="pname en">LION240 <svg class="hrt" style="font-size:22px"><use href="#h"/></svg></p>
           <dl class="pdl">
-            <div><dt>趣味</dt><dd>小説の帯にある著者紹介で、ふざけている人を探すこと。</dd></div>
-            <div><dt>特技</dt><dd>円周率をいっぱい言うこと。</dd></div>
-            <div><dt>この世で一番こわいもの</dt><dd>魚。お化け屋敷より、水族館のほうがこわいです。一番こわいのはフグ。</dd></div>
+            <div><dt data-t="hobbyLabel">趣味</dt><dd data-t="hobby">小説の帯にある著者紹介で、ふざけている人を探すこと。</dd></div>
+            <div><dt data-t="skillLabel">特技</dt><dd data-t="skill">円周率をいっぱい言うこと。</dd></div>
+            <div><dt data-t="scaryLabel">この世で一番こわいもの</dt><dd data-t="scary">魚。お化け屋敷より、水族館のほうがこわいです。一番こわいのはフグ。</dd></div>
           </dl>
         </div>
       </div>
@@ -350,7 +350,7 @@ footer{text-align:center;font:italic 700 13px "Montserrat";color:var(--sub);padd
     </div>
     <div class="note contact pop" id="contact">
       <div class="tbar"><span class="dots"><svg><use href="#h"/></svg><svg><use href="#hl"/></svg><svg><use href="#hw"/></svg></span><span class="tt">contact.txt</span><button class="x press" data-x aria-label="閉じる">×</button></div>
-      <div class="c"><b class="en">Contact</b>　連絡先は、ただいま準備中です。</div>
+      <div class="c"><b class="en">Contact</b>　<span data-t="contact">連絡先は、ただいま準備中です。</span></div>
     </div>
   </div>
 </section>
@@ -654,6 +654,13 @@ p{font-size:28px;line-height:1.55;margin:0;color:#4A4448}
 {
 const QR={w:{name:"me:mo for WOMEN",url:"https://lion-240.github.io/memo/women/"},m:{name:"me:mo for MEN",url:"https://lion-240.github.io/memo/men/"}};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* 文言：text.json から読みこむ（<br> だけ改行として使える） */
+const fmt=s=>esc(s).replace(/&lt;br\s*\/?&gt;/gi,'<br>');
+let TEXT={};
+const tx=k=>fmt(TEXT[k]!=null?TEXT[k]:(DEF[k]||''));
+const DEF={slidesDone:'最後までご覧いただき、ありがとうございます。STEP 2 から、実際にアプリをお試しいただけます',closeMessage:'閉じないで〜！',logNote:'Webサイト制作（西鎌倉二ヨンマル）以外は、インターン提出のために個人で制作しました。'};document.querySelectorAll('[data-t]').forEach(el=>{DEF[el.dataset.t]=el.innerHTML});
+fetch('text.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{TEXT=j||{};document.querySelectorAll('[data-t]').forEach(el=>{if(TEXT[el.dataset.t]!=null)el.innerHTML=fmt(TEXT[el.dataset.t])})}).catch(()=>{});
 const star=(st)=>`<svg class="star" style="${st}" viewBox="0 0 100 100"><use href="#st" fill="#fff4cf" stroke="#1d1d1f" stroke-width="5"/></svg>`;
 const dots=`<span class="dots"><svg><use href="#h"/></svg><svg><use href="#hl"/></svg><svg><use href="#hw"/></svg></span>`;
 const BTN={app:'アプリを開く ↗',game:'ゲームであそぶ ↗',site:'サイトを見る ↗'};
@@ -671,7 +678,7 @@ const card=(w,key)=>{
     :`<div class="win">${bar}<div class="shot">${pic}</div>${ctrl}</div>`;
   const btns=soon?`<div class="open"><span class="btn" aria-disabled="true">ただいま制作中</span></div>`
     :`<div class="open"><a class="btn main press" href="${esc(w.url)}" target="_blank" rel="noopener">${BTN[w.button]||BTN.app}</a><button class="btn qr press" data-qr="${key}">QR</button></div>`;
-  return `<article class="card pop${soon?' soon':''}"><div class="tbar">${dots}<span class="tt">No.${n} ／ ${esc(w.en)}</span><span class="no en">L</span></div>${win}<div class="info">${star(no%2?'left:14px;top:12px;transform:rotate(-12deg)':'right:14px;top:12px;transform:rotate(12deg)')}<span class="tag">${esc(w.tag)}</span><h4>${esc(w.name)}</h4><p class="sub">${esc(w.sub)}</p><p class="d">${esc(w.note)}</p></div>${btns}<div class="bnd"></div></article>`;
+  return `<article class="card pop${soon?' soon':''}"><div class="tbar">${dots}<span class="tt">No.${n} ／ ${esc(w.en)}</span><span class="no en">L</span></div>${win}<div class="info">${star(no%2?'left:14px;top:12px;transform:rotate(-12deg)':'right:14px;top:12px;transform:rotate(12deg)')}<span class="tag">${esc(w.tag)}</span><h4>${fmt(w.name)}</h4><p class="sub">${fmt(w.sub)}</p><p class="d">${fmt(w.note)}</p></div>${btns}<div class="bnd"></div></article>`;
 };
 const folder=`<svg aria-hidden="true" viewBox="0 0 64 52"><use href="#fold"/></svg>`;
 const render=data=>{
@@ -705,7 +712,7 @@ const go=d=>slides.scrollTo({left:Math.max(0,Math.min(tpls.length-1,cur()+d))*sl
 document.getElementById('prev').addEventListener('click',()=>go(-1));
 document.getElementById('next').addEventListener('click',()=>go(1));
 slides.addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1)});
-slides.addEventListener('scroll',()=>{const i=cur();sdi.forEach((d,j)=>d.classList.toggle('on',j===i));pg.textContent=`${i+1} / ${tpls.length}`;seen.add(i);if(seen.size===tpls.length)readok.innerHTML='<svg class="hrt"><use href="#h"/></svg>最後までご覧いただき、ありがとうございます。STEP 2 から、実際にアプリをお試しいただけます'},{passive:true});
+slides.addEventListener('scroll',()=>{const i=cur();sdi.forEach((d,j)=>d.classList.toggle('on',j===i));pg.textContent=`${i+1} / ${tpls.length}`;seen.add(i);if(seen.size===tpls.length)readok.innerHTML='<svg class="hrt"><use href="#h"/></svg>'+tx('slidesDone')},{passive:true});
 
 /* 押した感じ：タップでもはっきり縮むように */
 document.addEventListener('touchstart',()=>{},{passive:true});
@@ -749,7 +756,7 @@ document.addEventListener('click',e=>{
   const q=e.target.closest('[data-qr]');
   if(q){modal.querySelector('.note').classList.remove('wide');const w=QR[q.dataset.qr];openM(`${w.name}`,`<div class="qr">${qrSvg(w.url)}</div><p style="margin:0;font-size:14px">スマホで読み取ると、そのまま開けます</p>`);return}
   const x=e.target.closest('[data-x]');
-  if(x){const w=x.closest('.note');w.classList.remove('shake');void w.offsetWidth;w.classList.add('shake');say('閉じないで〜！')}
+  if(x){const w=x.closest('.note');w.classList.remove('shake');void w.offsetWidth;w.classList.add('shake');say(TEXT.closeMessage!=null?String(TEXT.closeMessage):DEF.closeMessage)}
   if(e.target.closest('.soon'))say('ただいま制作中です');
 });
 
@@ -758,7 +765,7 @@ let LOG=[{name:'me:mo',made:'12/2〜12/9',old:'COS♡MEMO ＋ FACELOG',cat:'APP'
 const modalNote=document.querySelector('#modal .note');
 document.getElementById('logbtn').addEventListener('click',()=>{
   modalNote.classList.add('wide');
-  openM('log.txt',`<p class="lognote"><b>制作期間（2026年）</b><br>Webサイト制作（西鎌倉二ヨンマル）以外は、インターン提出のために個人で制作しました。</p><ul class="loglist">${LOG.map(l=>`<li><time>${esc(l.made)}</time><span><b>${esc(l.name)}</b><span class="cat">${esc(l.cat)}</span></span></li>`).join('')}</ul>`);
+  openM('log.txt',`<p class="lognote"><b>制作期間（2026年）</b><br>${tx('logNote')}</p><ul class="loglist">${LOG.map(l=>`<li><time>${esc(l.made)}</time><span><b>${esc(l.name)}</b><span class="cat">${esc(l.cat)}</span></span></li>`).join('')}</ul>`);
 });
 /* 時計 */
 const clock=document.getElementById('clock');

@@ -1,3 +1,30 @@
+# 文言の直し方（いちばん大事）
+
+- **作品以外の文章** → `text.json`
+- **作品の名前・説明文・リンク・サムネ** → `works.json`
+
+直し方：GitHub でファイルを開く → 右上の鉛筆マーク（Edit）→ 書き換える → 緑の「Commit changes」。1〜2分で https://lion-240.github.io/ に反映されます。
+
+- 改行したいところには `<br>` と書きます（例：`"昨日より、<br>ちょっと自分を好きになる。"`）。
+- `"` と `,`（カンマ）は消さないように注意。文章の中で `"` を使いたいときは「」を使ってください。
+
+| text.json の名前 | 場所 |
+|---|---|
+| hello | 左上の L を押すと出るあいさつ |
+| pickupSub / pickupCatch / pickupText | me:mo の読み方・キャッチコピー・説明文 |
+| step1Title / step1Small | STEP 1 の見出しと右の小さい文字 |
+| slidesButton / slidesHint / slidesDone | 資料のボタン、スライド下の案内、最後まで見たときの文 |
+| step2Title / step2Small | STEP 2 の見出しと右の小さい文字 |
+| worksLead | Works の見出しの下の一言 |
+| hobbyLabel / hobby, skillLabel / skill, scaryLabel / scary | プロフィールの見出しと中身 |
+| contact | 連絡先 |
+| closeMessage | 「×」を押すと出る一言 |
+| logNote | LOG の注意書き |
+
+works.json の `note`（説明文）・`name`・`sub` でも `<br>` で改行できます。
+
+---
+
 # lion240 ポートフォリオサイト　引き継ぎメモ
 
 lion240 の作品をまとめたポートフォリオサイトです。
