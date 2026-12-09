@@ -259,15 +259,15 @@ a.win:hover .hov,a.win:focus-visible .hov{opacity:1}
       <div class="ftop">
         <a class="win press" href="#read" aria-label="me:mo の説明資料へ">
           <div class="wbar"><svg><use href="#h"/></svg><span class="t">me:mo.app</span><span class="addr"></span></div>
-          <div class="shot"><img src="img/thumbs/memo.jpg" alt="me:mo のサムネイル。FACELOG（女性版）とCOSMEMO（男性版）の画面と、キャッチコピー「昨日より、ちょっと自分を好きになる。」"></div>
+          <div class="shot"><img src="img/thumbs/memo.jpg?v=20261210" alt="me:mo のサムネイル。ロゴとキャッチコピー「自分のために、自分を磨く。」、4色のアプリアイコン、コスメ一覧と顔の比較画面"></div>
           <div class="ctrl"><span>▶</span><span class="ln"></span><i></i><i class="o"></i></div>
         </a>
         <div class="info">
           <span class="tag">#APP</span>
           <h4>me:mo</h4>
           <p class="sub" data-t="pickupSub">ミーモ ／ 4つのテーマカラー</p>
-          <p class="catch" data-t="pickupCatch">昨日より、<br>ちょっと自分を好きになる。</p>
-          <p class="d" data-t="pickupText">コスメの使用期限と、顔の記録をひとつに。誰にも見せずに、こっそり自分磨きを応援するアプリです。</p>
+          <p class="catch" data-t="pickupCatch">自分のために、<br>自分を磨く。</p>
+          <p class="d" data-t="pickupText">コスメの使用期限管理と、日々の顔の記録。<br>毎日の自分磨きをサポートするwebアプリ(PWA)。</p>
           <svg class="star" style="right:6px;top:4px;transform:rotate(14deg)" viewBox="0 0 100 100"><use href="#st" fill="#fff4cf" stroke="#1d1d1f" stroke-width="5"/></svg>
         </div>
       </div>
@@ -280,7 +280,7 @@ a.win:hover .hov,a.win:focus-visible .hov{opacity:1}
             <button class="arw n press" id="next" aria-label="次のページ">›</button>
           </div>
           <div class="sdots" id="sdots"></div>
-          <a class="btn press" href="memo-slides.pdf?v=20261209b" target="_blank" rel="noopener"><span data-t="slidesButton">資料を大きく見る・PDFで保存</span> ↗</a>
+          <a class="btn press" href="memo-slides.pdf?v=20261210" target="_blank" rel="noopener"><span data-t="slidesButton">資料を大きく見る・PDFで保存</span> ↗</a>
           <p class="read-ok" id="readok"><svg class="hrt"><use href="#hl"/></svg><span data-t="slidesHint">矢印を押すと、次のページに進みます</span></p>
         </div>
         <div class="step">
@@ -478,7 +478,7 @@ document.getElementById('deco').innerHTML=deco.map(([x,y,w,d,k],i)=>k==='h'
 const slides=document.getElementById('slides');
 const SL=[['p1','表紙とミーモとは？'],['p2','できること（COSMEMOとFACELOG）'],['p3','アプリの中身（6つの画面）'],['p4','作った理由と、これから']];
 const tpls=SL;
-slides.innerHTML=SL.map(([f,a],i)=>`<div class="sf"><img src="img/memo/slides/${f}.jpg?v=20261209b" alt="me:mo 説明資料 ${i+1}ページ目：${a}" ${i?'loading="lazy"':''} decoding="async"></div>`).join('');
+slides.innerHTML=SL.map(([f,a],i)=>`<div class="sf"><img src="img/memo/slides/${f}.jpg?v=20261210" alt="me:mo 説明資料 ${i+1}ページ目：${a}" ${i?'loading="lazy"':''} decoding="async"></div>`).join('');
 const sd=document.getElementById('sdots');sd.innerHTML=tpls.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('')+`<span id="pg">1 / ${tpls.length}</span>`;
 const sdi=[...sd.querySelectorAll('i')],pg=document.getElementById('pg'),readok=document.getElementById('readok');const seen=new Set([0]);
 const cur=()=>Math.round(slides.scrollLeft/slides.clientWidth);
