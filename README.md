@@ -16,7 +16,7 @@ lion-240.github.io/
 └─ img/
    ├─ thumbs/      … 作品のサムネ（16:9）
    │    tokugi.jpg / pokepochi.jpg / susulog.jpg / angel.jpg
-   │    gyoza.jpg / mahjong.jpg
+   │    gyoza.jpg / mahjong.jpg / mimi.jpg
    └─ memo/        … me:mo（代表作）のアイコンと画面写真
 ```
 
@@ -131,7 +131,7 @@ GitHub Pages など、インターネット上に置けば正しく表示され�
 | 作品 | 公開URL | リポジトリ |
 |---|---|---|
 | ぎょうざをつくろう | https://lion-240.github.io/gyoza/ | gyoza |
-| みみをまもれ！ | https://lion-240.github.io/mimi-wo-mamore/ | mimi-wo-mamore |
+| みみを守れ！ | https://lion-240.github.io/mimi-wo-mamore/ | mimi-wo-mamore |
 
 ### WEB
 | 作品 | 公開URL | リポジトリ |
@@ -180,7 +180,7 @@ GitHub Pages など、インターネット上に置けば正しく表示され�
 ## 10. まだ残っている作業（2026年12月9日時点）
 
 - [ ] me:mo の完成サムネに差し替え（今は女性版・男性版の画面を並べた仮の絵）
-- [ ] 「みみをまもれ！」のサムネと説明文
+- [x] 「みみを守れ！」のサムネと説明文
 - [ ] 西鎌倉二ヨンマルのサムネ
 - [ ] これだけスポーツルール（まだ作っていない）
 - [ ] Profile のアイコン写真と Contact の連絡先

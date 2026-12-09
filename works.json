@@ -74,12 +74,12 @@
         },
         {
           "en": "Protect your ears",
-          "name": "みみをまもれ！",
+          "name": "みみを守れ！",
           "sub": "PROTECT YOUR EARS",
           "tag": "#GAME",
-          "note": "説明文は準備中です。",
+          "note": "音楽にノったミミちゃんが、こっそり音量を上げちゃう！「さげる」ボタンでメーターをちょうどいい音量にキープして、ミミちゃんの耳を守るゲームです。",
           "url": "https://lion-240.github.io/mimi-wo-mamore/",
-          "thumb": "",
+          "thumb": "img/thumbs/mimi.jpg",
           "button": "game",
           "made": "12/9",
           "old": ""
