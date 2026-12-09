@@ -259,7 +259,7 @@ a.win:hover .hov,a.win:focus-visible .hov{opacity:1}
       <div class="ftop">
         <a class="win press" href="#read" aria-label="me:mo の説明資料へ">
           <div class="wbar"><svg><use href="#h"/></svg><span class="t">me:mo.app</span><span class="addr"></span></div>
-          <div class="shot"><img src="img/thumbs/memo.jpg?v=20261210" alt="me:mo のサムネイル。ロゴとキャッチコピー「自分のために、自分を磨く。」、4色のアプリアイコン、コスメ一覧と顔の比較画面"></div>
+          <div class="shot"><img src="img/thumbs/memo.jpg?v=20261210b" alt="me:mo のサムネイル。ロゴとキャッチコピー「自分のために、自分を磨く。」、4色のアプリアイコン、コスメ一覧と顔の比較画面"></div>
           <div class="ctrl"><span>▶</span><span class="ln"></span><i></i><i class="o"></i></div>
         </a>
         <div class="info">
@@ -280,7 +280,7 @@ a.win:hover .hov,a.win:focus-visible .hov{opacity:1}
             <button class="arw n press" id="next" aria-label="次のページ">›</button>
           </div>
           <div class="sdots" id="sdots"></div>
-          <a class="btn press" href="memo-slides.pdf?v=20261210" target="_blank" rel="noopener"><span data-t="slidesButton">資料を大きく見る・PDFで保存</span> ↗</a>
+          <a class="btn press" href="memo-slides.pdf?v=20261210b" target="_blank" rel="noopener"><span data-t="slidesButton">資料を大きく見る・PDFで保存</span> ↗</a>
           <p class="read-ok" id="readok"><svg class="hrt"><use href="#hl"/></svg><span data-t="slidesHint">矢印を押すと、次のページに進みます</span></p>
         </div>
         <div class="step">
@@ -478,7 +478,7 @@ document.getElementById('deco').innerHTML=deco.map(([x,y,w,d,k],i)=>k==='h'
 const slides=document.getElementById('slides');
 const SL=[['p1','表紙とミーモとは？'],['p2','できること（COSMEMOとFACELOG）'],['p3','アプリの中身（6つの画面）'],['p4','作った理由と、これから']];
 const tpls=SL;
-slides.innerHTML=SL.map(([f,a],i)=>`<div class="sf"><img src="img/memo/slides/${f}.jpg?v=20261210" alt="me:mo 説明資料 ${i+1}ページ目：${a}" ${i?'loading="lazy"':''} decoding="async"></div>`).join('');
+slides.innerHTML=SL.map(([f,a],i)=>`<div class="sf"><img src="img/memo/slides/${f}.jpg?v=20261210b" alt="me:mo 説明資料 ${i+1}ページ目：${a}" ${i?'loading="lazy"':''} decoding="async"></div>`).join('');
 const sd=document.getElementById('sdots');sd.innerHTML=tpls.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('')+`<span id="pg">1 / ${tpls.length}</span>`;
 const sdi=[...sd.querySelectorAll('i')],pg=document.getElementById('pg'),readok=document.getElementById('readok');const seen=new Set([0]);
 const cur=()=>Math.round(slides.scrollLeft/slides.clientWidth);
@@ -565,7 +565,9 @@ setTimeout(()=>{if(soundOn&&!opened&&!(ac&&ac.state==='running'))snote.classList
 const unlock=()=>{const c=getAC();if(c&&c.state!=='running')c.resume().then(()=>snote.classList.remove('on')).catch(()=>{})};
 boot.addEventListener('pointerdown',unlock);document.addEventListener('keydown',unlock,{once:true});
 let lastStep=-1;
-const welcome=()=>{boot.classList.add('wel');kiran();setTimeout(()=>document.getElementById('enter').focus({preventScroll:true}),100)};
+const welcome=()=>{boot.classList.add('wel');kiran();setTimeout(()=>document.getElementById('enter').focus({preventScroll:true}),100);
+  /* Welcome を見せたあと、タップしなくても自動で中へ進む（ENTERを押せばすぐ進める） */
+  setTimeout(()=>{if(!opened){sparkle();open()}},reduce?800:1800)};
 document.getElementById('enter').addEventListener('click',e=>{e.stopPropagation();unlock();sparkle();setTimeout(open,reduce?0:280)});
 const dur=reduce?300:2600,t0=performance.now();
 const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
