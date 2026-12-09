@@ -13,7 +13,9 @@
           "note": "練習すれば絶対できる特技を、毎日ちょっとずつ増やすアプリ。",
           "url": "https://lion-240.github.io/tokugi-bakuzou/",
           "thumb": "img/thumbs/tokugi.jpg",
-          "button": "app"
+          "button": "app",
+          "made": "12/5〜12/8",
+          "old": "特技爆増委員会"
         },
         {
           "en": "Poke Pochi",
@@ -23,7 +25,9 @@
           "note": "いざという時の「常識」を、ポケットでぽちっと確認できるアプリ。",
           "url": "https://lion-240.github.io/pokepochi/",
           "thumb": "img/thumbs/pokepochi.jpg",
-          "button": "app"
+          "button": "app",
+          "made": "12/6〜12/9",
+          "old": "いざメモ"
         },
         {
           "en": "Susu Log",
@@ -33,7 +37,9 @@
           "note": "食べたラーメンを記録して、ちょっとずつ詳しくなれるアプリ。",
           "url": "https://lion-240.github.io/susulog/",
           "thumb": "img/thumbs/susulog.jpg",
-          "button": "app"
+          "button": "app",
+          "made": "12/7",
+          "old": "麺帳"
         },
         {
           "en": "Angel's Footprints",
@@ -43,7 +49,9 @@
           "note": "いつか来る日のために、わたしらしいお見送りを気軽に残しておけるメモ。",
           "url": "https://lion-240.github.io/tenshi-no-ashiato/",
           "thumb": "img/thumbs/angel.jpg",
-          "button": "app"
+          "button": "app",
+          "made": "12/8",
+          "old": ""
         }
       ]
     },
@@ -60,7 +68,9 @@
           "note": "60秒で、ぎょうざを何こつくれる？ 矢印をおぼえて包む、ドット絵の脳トレゲーム。",
           "url": "https://lion-240.github.io/gyoza/",
           "thumb": "img/thumbs/gyoza.jpg",
-          "button": "game"
+          "button": "game",
+          "made": "12/9",
+          "old": ""
         },
         {
           "en": "Protect your ears",
@@ -70,7 +80,9 @@
           "note": "説明文は準備中です。",
           "url": "https://lion-240.github.io/mimi-wo-mamore/",
           "thumb": "",
-          "button": "game"
+          "button": "game",
+          "made": "12/9",
+          "old": ""
         }
       ]
     },
@@ -87,17 +99,21 @@
           "note": "説明役のつもちゃんと覚える、はじめての麻雀ルールサイト。",
           "url": "https://lion-240.github.io/mucha-wakaru-mahjong/",
           "thumb": "img/thumbs/mahjong.jpg",
-          "button": "site"
+          "button": "site",
+          "made": "12/6",
+          "old": "しぬほどわかる麻雀"
         },
         {
-          "en": "Sports Rules",
-          "name": "これだけスポーツルール",
-          "sub": "COMING SOON",
-          "tag": "#COMING SOON",
-          "note": "サッカー・野球・ラグビーの「これだけ覚えればOK」をまとめる予定です。",
-          "url": "",
-          "thumb": "",
-          "button": "soon"
+          "en": "Wakaru Sports",
+          "name": "わかるスポーツルール",
+          "sub": "WAKARU SPORTS RULES",
+          "tag": "#WEB",
+          "note": "試合を観に行って「今なにが起きたの？」をなくす、観戦初心者のためのスポーツルールサイト。",
+          "url": "https://lion-240.github.io/wakaru-sports/",
+          "thumb": "img/thumbs/sports.jpg",
+          "button": "site",
+          "made": "12/9",
+          "old": "これだけスポーツルール"
         },
         {
           "en": "Nishikamakura",
@@ -107,7 +123,9 @@
           "note": "西鎌倉のフレンチのお店のホームページを制作しました。",
           "url": "https://maxi-mieux.com/",
           "thumb": "",
-          "button": "site"
+          "button": "site",
+          "made": "11/20〜12/3",
+          "old": ""
         }
       ]
     }
