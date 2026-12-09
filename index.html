@@ -163,7 +163,7 @@ main{position:relative}main>section,main>footer{position:relative;z-index:1}
   <div class="wrap">
     <h1 class="logo"><img class="hlogo" src="img/logo.png" width="1400" height="451" alt="LION240 PORTFOLIO"></h1>
     <nav class="desk" aria-label="デスクトップ">
-      <a class="ico press" href="#pickup"><img src="img/memo/icon-w.png" alt=""><span>me:mo</span></a>
+      <a class="ico press" href="#pickup"><img src="img/memo/icon.png" alt=""><span>me:mo</span></a>
       <a class="ico press" href="#works"><svg aria-hidden="true"><use href="#fold"/></svg><span>Works</span></a>
       <a class="ico press" href="#profile"><svg aria-hidden="true"><use href="#fold"/></svg><span>Profile</span></a>
       <a class="ico press" href="#contact"><svg aria-hidden="true"><use href="#fold"/></svg><span>Contact</span></a>
@@ -249,6 +249,8 @@ a.win:hover .hov,a.win:focus-visible .hov{opacity:1}
 .app.m .btn.qr{background:#1f2c4d;color:#fff}
 .app.m .btn.press:active,.app.m .btn.press.down{box-shadow:0 0 0 #fff}
 @media(max-width:760px){.ftop,.apps{grid-template-columns:1fr}}
+.apps.one{grid-template-columns:1fr}
+.app .cols{display:flex;gap:6px;margin-top:6px}.app .cols i{width:16px;height:16px;border-radius:50%;border:1.5px solid #1d1d1f}
 </style>
 <section class="feat" id="pickup">
   <div class="wrap">
@@ -263,7 +265,7 @@ a.win:hover .hov,a.win:focus-visible .hov{opacity:1}
         <div class="info">
           <span class="tag">#APP</span>
           <h4>me:mo</h4>
-          <p class="sub" data-t="pickupSub">ミーモ ／ 女性版・男性版</p>
+          <p class="sub" data-t="pickupSub">ミーモ ／ 4つのテーマカラー</p>
           <p class="catch" data-t="pickupCatch">昨日より、<br>ちょっと自分を好きになる。</p>
           <p class="d" data-t="pickupText">コスメの使用期限と、顔の記録をひとつに。誰にも見せずに、こっそり自分磨きを応援するアプリです。</p>
           <svg class="star" style="right:6px;top:4px;transform:rotate(14deg)" viewBox="0 0 100 100"><use href="#st" fill="#fff4cf" stroke="#1d1d1f" stroke-width="5"/></svg>
@@ -278,16 +280,15 @@ a.win:hover .hov,a.win:focus-visible .hov{opacity:1}
             <button class="arw n press" id="next" aria-label="次のページ">›</button>
           </div>
           <div class="sdots" id="sdots"></div>
-          <a class="btn press" href="memo-slides.pdf?v=20261209" target="_blank" rel="noopener"><span data-t="slidesButton">資料を大きく見る・PDFで保存</span> ↗</a>
+          <a class="btn press" href="memo-slides.pdf?v=20261209b" target="_blank" rel="noopener"><span data-t="slidesButton">資料を大きく見る・PDFで保存</span> ↗</a>
           <p class="read-ok" id="readok"><svg class="hrt"><use href="#hl"/></svg><span data-t="slidesHint">矢印を押すと、次のページに進みます</span></p>
         </div>
         <div class="step">
           <h5><i>STEP 2</i><span data-t="step2Title">アプリを使ってみる</span><small data-t="step2Small">スマホでの利用をおすすめします</small></h5>
-          <div class="apps">
-            <div class="app w"><img src="img/memo/icon-w.png" alt=""><div><b>for WOMEN</b><span>女性版</span></div>
-              <div class="row"><a class="btn main press" href="https://lion-240.github.io/memo/women/" target="_blank" rel="noopener">アプリを開く ↗</a><button class="btn qr press" data-qr="w">QR</button></div></div>
-            <div class="app m"><img src="img/memo/icon-m.png" alt=""><div><b>for MEN</b><span>男性版</span></div>
-              <div class="row"><a class="btn main press" href="https://lion-240.github.io/memo/men/" target="_blank" rel="noopener">アプリを開く ↗</a><button class="btn qr press" data-qr="m">QR</button></div></div>
+          <div class="apps one">
+            <div class="app w"><img src="img/memo/icon.png" alt=""><div><b>me:mo</b><span>すきな色をえらんで使えます</span>
+              <span class="cols" aria-label="PINK・BLUE・YELLOW・BLACK の4色"><i style="background:#F7C8D5"></i><i style="background:#2E4573"></i><i style="background:#FFD95C"></i><i style="background:#1d1d1f"></i></span></div>
+              <div class="row"><a class="btn main press" href="https://lion-240.github.io/memo/" target="_blank" rel="noopener">アプリを開く ↗</a><button class="btn qr press" data-qr="a">QR</button></div></div>
           </div>
         </div>
       </div>
@@ -428,7 +429,7 @@ footer{text-align:center;font:italic 700 13px "Montserrat";color:var(--sub);padd
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
 <script>
 {
-const QR={w:{name:"me:mo for WOMEN",url:"https://lion-240.github.io/memo/women/"},m:{name:"me:mo for MEN",url:"https://lion-240.github.io/memo/men/"}};
+const QR={a:{name:"me:mo",url:"https://lion-240.github.io/memo/"}};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 /* 文言：text.json から読みこむ（<br> だけ改行として使える） */
@@ -477,7 +478,7 @@ document.getElementById('deco').innerHTML=deco.map(([x,y,w,d,k],i)=>k==='h'
 const slides=document.getElementById('slides');
 const SL=[['p1','表紙とミーモとは？'],['p2','できること（COSMEMOとFACELOG）'],['p3','アプリの中身（6つの画面）'],['p4','作った理由と、これから']];
 const tpls=SL;
-slides.innerHTML=SL.map(([f,a],i)=>`<div class="sf"><img src="img/memo/slides/${f}.jpg" alt="me:mo 説明資料 ${i+1}ページ目：${a}" ${i?'loading="lazy"':''} decoding="async"></div>`).join('');
+slides.innerHTML=SL.map(([f,a],i)=>`<div class="sf"><img src="img/memo/slides/${f}.jpg?v=20261209b" alt="me:mo 説明資料 ${i+1}ページ目：${a}" ${i?'loading="lazy"':''} decoding="async"></div>`).join('');
 const sd=document.getElementById('sdots');sd.innerHTML=tpls.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('')+`<span id="pg">1 / ${tpls.length}</span>`;
 const sdi=[...sd.querySelectorAll('i')],pg=document.getElementById('pg'),readok=document.getElementById('readok');const seen=new Set([0]);
 const cur=()=>Math.round(slides.scrollLeft/slides.clientWidth);
