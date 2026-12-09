@@ -104,16 +104,16 @@
           "old": "しぬほどわかる麻雀"
         },
         {
-          "en": "Wakaru Sports",
-          "name": "わかるスポーツルール",
-          "sub": "WAKARU SPORTS RULES",
+          "en": "Mucha Wakaru Sports",
+          "name": "むちゃわかるスポーツ",
+          "sub": "MUCHA WAKARU SPORTS",
           "tag": "#WEB",
           "note": "試合を観に行って「今なにが起きたの？」をなくす、観戦初心者のためのスポーツルールサイト。",
           "url": "https://lion-240.github.io/wakaru-sports/",
           "thumb": "img/thumbs/sports.jpg",
           "button": "site",
           "made": "12/9",
-          "old": "これだけスポーツルール"
+          "old": "わかるスポーツルール"
         },
         {
           "en": "Nishikamakura",
