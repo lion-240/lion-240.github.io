@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My portfolio</title>
+<meta name="claude:search" content="A personal app-design portfolio laid out like Korean summary-post cards on a soft pink desktop. Each work sits in a white card with pale pink bands, a browser-style window holding its thumbnail, a pink tag, a bold name and buttons to open the app or show a QR code; the featured app me:mo shows its explanation slides right on the page. Boot-style loader, click sounds, a dock, and small jokes like a puffing pufferfish and a trash folder of old names.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,700;1,700;1,800&family=Noto+Sans+JP:wght@400;500;700;900&family=Fredoka:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: かわいい、でもシンプル。読みやすさ第一、ちょっとふざけた小ネタ入り
+   IDEA: 韓国のまとめ投稿カード（上下にうすピンクの帯・ブラウザ枠・#タグ）が並ぶ、うすピンクのデスクトップ
+   PICTURE: me:mo のカード（女性版・男性版の実画面）と、その場で読める説明スライド
+   COLOUR/TYPE: ほぼ白のうすピンク・白・黒の細線・クリームの星。英字は Montserrat ExtraBold Italic、和文は Noto Sans JP
+   LAYOUT: メニューバー → タイトル → me:mo（読む→使う）→ Works → profile.txt → contact → Dock */
+:root{color-scheme:light;--bg:#fdf6f8;--band:#fbe3ec;--pink:#f9d3e0;--tag:#fdeef3;--cream:#fff4cf;--ink:#1d1d1f;--sub:#6d6669;--line:1.5px solid #1d1d1f}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.85 "Noto Sans JP",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent;padding-bottom:110px}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;cursor:pointer}
+img{display:block;max-width:100%}
+.wrap{max-width:1080px;margin:0 auto;padding:0 max(4vw,16px)}
+.en{font-family:"Montserrat",sans-serif;font-style:italic;font-weight:800;letter-spacing:-.01em}
+.press{transition:transform .14s ease}.press:active{transform:scale(.94)}
+.pop{opacity:0;transform:scale(.9) translateY(14px)}.pop.on{animation:pop .55s cubic-bezier(.2,1.3,.4,1) forwards}
+@keyframes pop{to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.pop{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<path id="st" d="M50 6c4 14 9 27 15 30 7 2 21 1 29 3-10 6-21 13-23 19-2 7 3 21 6 32-11-8-22-15-27-15-6 0-17 9-27 16 3-12 8-25 5-31-3-6-15-13-24-19 10-1 23 0 29-2 6-3 13-21 18-33z"/>
+</defs></svg>
+
+<!-- ローディング -->
+<style>
+#boot{position:fixed;inset:0;z-index:90;background:var(--bg);display:grid;place-items:center;transition:opacity .5s,visibility .5s}
+#boot.out{opacity:0;visibility:hidden}
+.bootbox{width:min(330px,84vw);background:#fff;border:var(--line);border-radius:14px;overflow:hidden}
+.bootbox .bnd{height:12px;background:var(--band)}
+.bootbox .in{padding:22px 22px 18px;text-align:center}
+.bootbox h2{margin:0;font-size:30px}
+.meter{margin:14px 0 8px;height:14px;border:var(--line);border-radius:99px;overflow:hidden;background:#fff}
+.meter span{display:block;height:100%;width:0;background:repeating-linear-gradient(-45deg,var(--pink) 0 8px,#fff 8px 16px);border-right:var(--line)}
+.pct{font:italic 700 13px "Montserrat";color:var(--sub)}
+</style>
+<div id="boot" aria-hidden="true">
+  <div class="bootbox"><div class="bnd"></div>
+    <div class="in"><h2 class="en">Loading…</h2><div class="meter"><span id="meter"></span></div><div class="pct"><span id="pct">0</span>%</div></div>
+  <div class="bnd"></div></div>
+</div>
+
+<!-- メニューバー -->
+<style>
+.menu{position:sticky;top:0;z-index:40;background:#fff;border-bottom:var(--line)}
+.menu .wrap{display:flex;align-items:center;gap:10px;height:54px;position:relative}
+.badge{width:34px;height:34px;border:var(--line);border-radius:50%;display:grid;place-items:center;font:italic 800 16px "Montserrat";background:#fff;flex:none;padding:0}
+.menu .nm{font-size:17px}
+.menu .r{margin-left:auto;display:flex;align-items:center;gap:12px}
+#clock{font:italic 700 15px "Montserrat";font-variant-numeric:tabular-nums}
+#snd{border:var(--line);background:var(--pink);border-radius:99px;padding:2px 12px;font:italic 700 12px "Montserrat";min-height:32px}
+#snd[aria-pressed=false]{background:#fff;color:var(--sub)}
+.pophint{position:absolute;top:60px;left:max(4vw,16px);width:min(290px,86vw);background:#fff;border:var(--line);border-radius:12px;padding:12px 16px;font-size:14px;line-height:1.7;display:none;z-index:45}
+.pophint.on{display:block;animation:pop .35s cubic-bezier(.2,1.3,.4,1)}
+@media(max-width:420px){#clock{display:none}}
+</style>
+<header class="menu">
+  <div class="wrap">
+    <button class="badge press" id="lbadge" aria-label="ごあいさつ">L</button>
+    <span class="nm en">My portfolio</span>
+    <div class="r"><span id="clock">--:--</span><button id="snd" class="press" aria-pressed="true">♪ ON</button></div>
+    <div class="pophint" id="hello"><b class="en">Hello ♡</b><br>lion240 のポートフォリオへようこそ。気になる作品を押すと、アプリがそのまま開きます。</div>
+  </div>
+</header>
+
+<!-- 壁紙の星 -->
+<style>
+.deco{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.deco svg{position:absolute;width:var(--w);animation:twk 6s ease-in-out var(--d) infinite}
+@keyframes twk{0%,84%,100%{transform:rotate(var(--r)) scale(1)}90%{transform:rotate(calc(var(--r) + 16deg)) scale(1.25)}}
+main{position:relative}main>section,main>footer{position:relative;z-index:1}
+</style>
+<main id="top">
+<div class="deco" id="deco"></div>
+
+<!-- タイトル -->
+<style>
+.hero{padding:clamp(44px,7vw,84px) 0 clamp(24px,3vw,36px);text-align:center}
+.hero h1{margin:0;font-size:clamp(46px,8vw,88px);line-height:1}
+.hero p{margin:14px 0 0;font-size:15px;color:var(--sub)}
+.howto{display:inline-flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:18px}
+.howto span{background:#fff;border:var(--line);padding:1px 14px;font-size:13px}
+</style>
+<section class="hero">
+  <div class="wrap">
+    <h1 class="en">My portfolio</h1>
+    <p>lion240 のつくったもの ♡</p>
+    <div class="howto"><span>① 作品をえらぶ</span><span>② 説明を読む</span><span>③ アプリを開く ↗</span></div>
+  </div>
+</section>
+
+<!-- カード共通 -->
+<style>
+.card{background:#fff;border:var(--line);border-radius:18px;overflow:hidden;position:relative}
+.bnd{height:16px;background:var(--band)}
+.chd{display:grid;grid-template-columns:34px 1fr 34px;align-items:center;padding:12px 14px 0}
+.chd h3{margin:0;text-align:center;font-size:clamp(17px,2vw,21px);line-height:1.3}
+.chd .badge{grid-column:3}
+.win{display:block;margin:12px 14px 0;border:var(--line);border-radius:12px;overflow:hidden;background:#fff}
+.wbar{display:flex;align-items:center;gap:8px;padding:6px 10px;border-bottom:var(--line);font:italic 700 13px "Montserrat";color:#4a4547;white-space:nowrap}
+.wbar .t{overflow:hidden;text-overflow:ellipsis}
+.addr{margin-left:auto;flex:0 1 44%;height:18px;border:var(--line);border-radius:99px;background:var(--cream);position:relative}
+.addr::after{content:"";position:absolute;right:-5px;bottom:-9px;width:11px;height:13px;background:#fff;border:1.5px solid var(--ink);clip-path:polygon(0 0,100% 62%,52% 64%,40% 100%)}
+.shot{position:relative;aspect-ratio:16/9;overflow:hidden;background:var(--tag)}
+.shot img{width:100%;height:100%;object-fit:cover}
+.ph{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+.ph b{font-weight:900;font-size:clamp(17px,2.2vw,22px);background:#fff;border:var(--line);padding:3px 14px}
+.ph small{display:block;margin-top:6px;font:italic 700 11px "Montserrat";color:var(--sub)}
+.hov{position:absolute;inset:0;display:grid;place-items:center;background:rgba(255,255,255,.6);opacity:0;transition:opacity .2s}
+a.win:hover .hov{opacity:1}
+.hov span{background:var(--ink);color:#fff;border-radius:99px;padding:3px 16px;font-size:14px;font-weight:700}
+.ctrl{display:flex;align-items:center;gap:10px;padding:6px 10px;border-top:var(--line);font-size:11px}
+.ctrl .ln{flex:1;height:3px;background:#e9e3e5;border-radius:3px;position:relative}
+.ctrl .ln::before{content:"";position:absolute;left:0;top:0;bottom:0;width:10%;background:var(--ink);border-radius:3px}
+.ctrl i{width:11px;height:11px;border:1.5px solid var(--ink);border-radius:3px}.ctrl i.o{border-radius:50%}
+.info{position:relative;padding:16px 18px 0;text-align:center}
+.tag{display:inline-block;font:italic 700 13px "Montserrat";background:var(--tag);border:var(--line);padding:0 10px}
+.info h4{margin:8px 0 0;font-size:clamp(18px,2.2vw,21px);font-weight:900;line-height:1.4}
+.info .sub{margin:0;font:italic 700 12px "Montserrat";color:var(--sub);letter-spacing:.02em}
+.info .d{margin:8px 0 0;font-size:14.5px;line-height:1.8}
+.star{position:absolute;width:26px;pointer-events:none}
+.open{display:flex;gap:8px;padding:16px 14px}
+.btn{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;min-height:46px;border:var(--line);border-radius:99px;font-weight:700;font-size:15px;background:#fff;text-align:center;line-height:1.3;padding:0 14px}
+.btn.main{background:var(--ink);color:#fff}
+.btn.pk{background:var(--pink)}
+.btn.qr{flex:0 0 auto;font:italic 700 13px "Montserrat"}
+.btn[aria-disabled=true]{color:var(--sub);border-style:dashed;cursor:default}
+</style>
+
+<!-- me:mo -->
+<style>
+.feat .card{border-radius:22px}
+.ftop{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(16px,3vw,36px);align-items:center;padding:0 clamp(0px,1.5vw,16px)}
+.ftop .info{text-align:left;padding:14px 16px 0}
+.ftop .info h4{font-size:clamp(30px,4vw,42px);font-family:"Montserrat";font-style:italic;font-weight:800}
+.catch{margin:10px 0 0;font-size:clamp(18px,2.2vw,22px);font-weight:900;line-height:1.5}
+.memo{display:grid;grid-template-columns:1fr 1fr;position:relative}
+.memo .side{display:flex;align-items:flex-end;justify-content:center;gap:8%;padding:6% 6% 0;overflow:hidden}
+.memo .w{background:var(--band)}.memo .m{background:#1f2c4d}
+.memo .side img.ic{flex:none;width:20%;height:auto;border-radius:22%;border:1.5px solid var(--ink);align-self:center;margin-bottom:10%}
+.memo .m img.ic{border-color:#fff}
+.memo .side img.ph1{width:44%;border:1.5px solid var(--ink);border-bottom:0;border-radius:14px 14px 0 0}
+.memo .m img.ph1{border-color:#fff}
+.memo .lbl{position:absolute;top:8px;font:italic 800 12px "Montserrat";padding:0 8px;border:var(--line);background:#fff}
+.memo .lw{left:8px}.memo .lm{right:8px}
+.steps{display:grid;gap:18px;padding:22px 14px 6px}
+.step{border:var(--line);border-radius:16px;padding:14px;background:var(--bg)}
+.step h5{margin:0 0 10px;font-size:16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.step h5 i{font:italic 800 13px "Montserrat";background:var(--ink);color:#fff;border-radius:99px;padding:0 10px}
+.step h5 small{font-weight:400;font-size:13px;color:var(--sub)}
+.sl{position:relative}
+.slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;border:var(--line);background:#fff;scrollbar-width:none;border-radius:8px}
+.slides::-webkit-scrollbar{display:none}
+.sf{flex:0 0 100%;scroll-snap-align:start;aspect-ratio:16/9;position:relative;overflow:hidden}
+.sf .host{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0}
+.arw{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;border:var(--line);background:#fff;font-size:20px;display:grid;place-items:center;line-height:1;padding:0}
+.arw.p{left:-14px}.arw.n{right:-14px}
+.sdots{display:flex;justify-content:center;align-items:center;gap:6px;margin:10px 0 12px;font:italic 700 12px "Montserrat"}
+.sdots i{width:8px;height:8px;border-radius:50%;border:1.5px solid var(--ink);background:#fff}.sdots i.on{background:var(--ink)}
+.read-ok{font-size:13px;color:var(--sub);text-align:center;margin:10px 0 0}
+.apps{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.app{border:var(--line);border-radius:14px;background:#fff;padding:12px;display:grid;grid-template-columns:56px 1fr;gap:10px 12px;align-items:center}
+.app img{width:56px;height:56px;border-radius:14px;border:1.5px solid var(--ink)}
+.app b{font:italic 800 17px "Montserrat";display:block;line-height:1.2}.app span{font-size:13px;color:var(--sub)}
+.app .row{grid-column:1/-1;display:flex;gap:8px}
+.app.m{background:#1f2c4d;color:#fff;border-color:#1f2c4d}.app.m span{color:#cfd6e4}.app.m img{border-color:#fff}
+.app.m .btn{border-color:#fff}.app.m .btn.main{background:#fff;color:#1f2c4d}.app.m .btn.qr{background:#1f2c4d;color:#fff}
+@media(max-width:760px){.ftop,.apps{grid-template-columns:1fr}}
+</style>
+<section class="feat">
+  <div class="wrap">
+    <article class="card pop">
+      <div class="bnd"></div>
+      <div class="chd"><span></span><h3 class="en">No.01 ／ Pick up</h3><span class="badge">L</span></div>
+      <div class="ftop">
+        <a class="win press" href="#read" aria-label="me:mo の説明へ">
+          <div class="wbar"><span>☆</span><span class="t">me:mo</span><span class="addr"></span></div>
+          <div class="shot memo">
+            <div class="side w"><img class="ic" src="img/memo/icon-w.png" alt="女性版のアイコン"><img class="ph1" src="img/memo/w-cosme.jpg" alt="女性版のコスメ一覧画面"></div>
+            <div class="side m"><img class="ph1" src="img/memo/m-cosme.jpg" alt="男性版のコスメ一覧画面"><img class="ic" src="img/memo/icon-m.png" alt="男性版のアイコン"></div>
+            <span class="lbl lw">for WOMEN</span><span class="lbl lm">for MEN</span>
+          </div>
+          <div class="ctrl"><span>▶</span><span class="ln"></span><i></i><i class="o"></i></div>
+        </a>
+        <div class="info">
+          <span class="tag">#APP</span> <span class="tag">#代表作</span>
+          <h4>me:mo</h4>
+          <p class="sub">ミーモ ／ 女性版・男性版</p>
+          <p class="catch">昨日より、ちょっと好きな自分へ。</p>
+          <p class="d">コスメの使用期限と、顔の記録をひとつに。誰にも見せずに、こっそり自分磨きを応援するアプリです。</p>
+          <svg class="star" style="right:6px;top:4px;transform:rotate(14deg)" viewBox="0 0 100 100"><use href="#st" fill="#fff4cf" stroke="#1d1d1f" stroke-width="5"/></svg>
+        </div>
+      </div>
+      <div class="steps" id="read">
+        <div class="step">
+          <h5><i>STEP 1</i>お先にご覧ください<small>説明資料（4枚）</small></h5>
+          <div class="sl">
+            <div class="slides" id="slides" tabindex="0" aria-label="me:mo の説明スライド"></div>
+            <button class="arw p press" id="prev" aria-label="前のページ">‹</button>
+            <button class="arw n press" id="next" aria-label="次のページ">›</button>
+          </div>
+          <div class="sdots" id="sdots"></div>
+          <a class="btn pk press" href="https://claude.ai/artifact/XiuHfwBtmiYkuTP365jYqj" target="_blank" rel="noopener">資料を大きく見る・PDFで保存 ↗</a>
+          <p class="read-ok" id="readok">4枚ぜんぶ見ると、ここに ♡ がつきます</p>
+        </div>
+        <div class="step">
+          <h5><i>STEP 2</i>使ってみる<small>スマホで使うアプリです</small></h5>
+          <div class="apps">
+            <div class="app w"><img src="img/memo/icon-w.png" alt=""><div><b>for WOMEN</b><span>女性版</span></div>
+              <div class="row"><a class="btn main press" href="https://lion-240.github.io/memo/women/" target="_blank" rel="noopener">アプリを開く ↗</a><button class="btn qr press" data-qr="w">QR</button></div></div>
+            <div class="app m"><img src="img/memo/icon-m.png" alt=""><div><b>for MEN</b><span>男性版</span></div>
+              <div class="row"><a class="btn main press" href="https://lion-240.github.io/memo/men/" target="_blank" rel="noopener">アプリを開く ↗</a><button class="btn qr press" data-qr="m">QR</button></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="bnd" style="margin-top:16px"></div>
+    </article>
+  </div>
+</section>
+
+<!-- WORKS -->
+<style>
+.works{padding:clamp(64px,8vw,100px) 0 0}
+.sec{text-align:center;margin-bottom:clamp(26px,4vw,40px)}
+.sec h2{margin:0;font-size:clamp(40px,6vw,60px);line-height:1}
+.sec p{margin:10px 0 0;font-size:14px;color:var(--sub)}
+.cats{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:-10px 0 clamp(30px,4vw,44px)}
+.cats a{border:var(--line);background:#fff;border-radius:99px;padding:2px 16px;font:italic 800 14px "Montserrat"}
+.cats a:hover{background:var(--tag)}
+.cat{margin:0 0 clamp(48px,6vw,72px);scroll-margin-top:70px}
+.cat>h3{display:flex;align-items:baseline;gap:12px;margin:0 0 18px;padding-bottom:8px;border-bottom:var(--line);font-size:clamp(28px,4vw,38px);line-height:1}
+.cat>h3 small{font:700 14px "Noto Sans JP";font-style:normal;color:var(--sub)}
+.cat>h3 span{margin-left:auto;font:italic 700 13px "Montserrat";color:var(--sub)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,310px),1fr));gap:clamp(22px,3vw,32px);align-items:start}
+.grid .card{transition:transform .2s ease,box-shadow .2s ease}
+.grid .card:hover{transform:translateY(-4px);box-shadow:0 10px 24px rgba(29,29,31,.08)}
+.grid .soon:hover{transform:none;box-shadow:none}
+.empty{background:#fff}.empty span{position:absolute;inset:0;display:grid;place-items:center;font:italic 700 15px "Montserrat";color:#b9b1b4}
+.empty span::after{content:"|";margin-left:2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+</style>
+<section class="works" id="works">
+  <div class="wrap">
+    <div class="sec pop"><h2 class="en">Works</h2><p>カードを押すと、アプリがそのまま開きます ♡</p></div>
+    <nav class="cats" id="cats" aria-label="作品の種類"></nav>
+    <div id="sections"></div>
+  </div>
+</section>
+
+<!-- PROFILE -->
+<style>
+.prof{padding:clamp(70px,9vw,110px) 0 0}
+.note{max-width:800px;margin:0 auto;background:#fff;border:var(--line);border-radius:18px;overflow:hidden}
+.ntb{display:flex;align-items:center;gap:8px;padding:6px 12px;border-bottom:var(--line);font:italic 700 13px "Montserrat"}
+.x{margin-left:auto;width:24px;height:24px;border:var(--line);border-radius:6px;background:#fff;display:grid;place-items:center;font:700 13px "Montserrat";line-height:1;padding:0}
+.mb{display:flex;gap:16px;padding:2px 14px;border-bottom:var(--line);font-size:12px;color:var(--sub)}
+.pbody{display:grid;grid-template-columns:170px 1fr;gap:clamp(18px,3vw,34px);padding:clamp(20px,3vw,32px);align-items:start}
+.icon{width:100%;aspect-ratio:1;border:var(--line);border-radius:50%;background:var(--tag);display:grid;place-items:center;font:italic 800 18px "Montserrat";color:var(--sub);overflow:hidden}
+.pname{margin:0 0 12px;font-size:30px;line-height:1}
+.pdl{margin:0;display:grid;gap:14px}
+.pdl dt{display:inline-block;font-size:12px;font-weight:700;background:var(--tag);border:var(--line);padding:0 10px}
+.pdl dd{margin:4px 0 0}
+.tap{border:0;background:none;padding:0;text-align:left;border-bottom:1.5px dashed var(--ink);font-weight:700}
+#pi{display:block;font:italic 700 13px/1.6 "Montserrat";letter-spacing:.04em;word-break:break-all;color:var(--sub)}
+.fugu{display:inline-flex;align-items:center;gap:8px;margin-top:6px;border:0;background:none;padding:0}
+.fugu svg{width:52px;height:52px;transition:transform .35s cubic-bezier(.2,1.6,.4,1)}
+.fugu .spk{opacity:0;transition:opacity .2s}
+.fugu.puff svg{transform:scale(1.4)}.fugu.puff .spk{opacity:1}
+.fugu em{font-style:normal;font-size:13px;background:#fff;border:var(--line);border-radius:10px;padding:0 8px;opacity:0;transition:opacity .2s}
+.fugu.puff em{opacity:1}
+.shake{animation:shake .4s}
+@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.contact{margin-top:22px}
+.contact .c{padding:14px 18px;font-size:15px}
+footer{text-align:center;font:italic 700 13px "Montserrat";color:var(--sub);padding:44px 0 10px}
+@media(max-width:600px){.pbody{grid-template-columns:1fr;justify-items:start}.icon{width:130px}}
+</style>
+<section class="prof" id="profile">
+  <div class="wrap">
+    <div class="sec pop"><h2 class="en">Profile</h2></div>
+    <div class="note pop">
+      <div class="bnd"></div>
+      <div class="ntb">☆ profile.txt<button class="x press" data-x aria-label="閉じる">×</button></div>
+      <div class="mb"><span>ファイル</span><span>編集</span><span>表示</span></div>
+      <div class="pbody">
+        <div class="icon" aria-label="アイコン写真（準備中）">ICON</div>
+        <div>
+          <p class="pname en">LION240</p>
+          <dl class="pdl">
+            <div><dt>趣味</dt><dd>読書の帯でふざけている人を探すこと。</dd></div>
+            <div><dt>特技</dt><dd><button class="tap press" id="pibtn">円周率をいっぱいいうこと。</button><span id="pi"></span></dd></div>
+            <div><dt>この世で一番こわいもの</dt><dd>魚。お化け屋敷より水族館のほうがこわいです。一番こわいのはフグ。<br>
+              <button class="fugu" id="fugu" aria-label="フグを押す"><svg viewBox="0 0 100 100"><g class="spk" stroke="#1d1d1f" stroke-width="3" stroke-linecap="round"><path d="M50 14V6M28 22l-5-6M72 22l5-6M16 42l-8-3M14 62H6M30 82l-5 6M68 82l5 6"/></g><circle cx="50" cy="52" r="32" fill="#fff4cf" stroke="#1d1d1f" stroke-width="3"/><path d="M82 52l14-11v22z" fill="#f9d3e0" stroke="#1d1d1f" stroke-width="3" stroke-linejoin="round"/><circle cx="38" cy="46" r="5" fill="#1d1d1f"/><ellipse cx="30" cy="60" rx="5" ry="3" fill="#f9d3e0"/><path d="M22 54q-4 3 0 6" fill="none" stroke="#1d1d1f" stroke-width="3" stroke-linecap="round"/></svg><em>こわい…</em></button></dd></div>
+          </dl>
+        </div>
+      </div>
+      <div class="bnd"></div>
+    </div>
+    <div class="note contact pop">
+      <div class="ntb">☆ contact<button class="x press" data-x aria-label="閉じる">×</button></div>
+      <div class="c"><b class="en">Contact</b>　連絡先はただいま準備中です</div>
+    </div>
+  </div>
+</section>
+<footer>© 2026 lion240 ♡</footer>
+</main>
+
+<!-- Dock -->
+<style>
+.dock{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:40;display:flex;gap:4px;background:#fff;border:var(--line);border-radius:20px;padding:6px 8px;box-shadow:0 8px 22px rgba(29,29,31,.1)}
+.dock a,.dock button{display:grid;justify-items:center;gap:1px;width:62px;padding:4px 0;border-radius:12px;font:italic 700 10px "Montserrat";border:0;background:none}
+.dock a:hover,.dock button:hover{background:var(--tag)}
+.dock svg{width:30px;height:30px}
+.dock .sep{width:1.5px;background:var(--ink);margin:6px 2px}
+</style>
+<nav class="dock" aria-label="メニュー">
+  <a href="#top" class="press"><svg viewBox="0 0 32 32"><rect x="3" y="6" width="26" height="18" rx="3" fill="#fff" stroke="#1d1d1f" stroke-width="2"/><path d="M11 28h10M16 24v4" stroke="#1d1d1f" stroke-width="2" stroke-linecap="round"/><path d="M16 20c-4-3-6-5-6-7a3 3 0 016-1 3 3 0 016 1c0 2-2 4-6 7z" fill="#f9d3e0" stroke="#1d1d1f" stroke-width="1.5"/></svg>TOP</a>
+  <a href="#works" class="press"><svg viewBox="0 0 32 32"><path d="M3 9a2 2 0 012-2h7l3 3h12a2 2 0 012 2v13a2 2 0 01-2 2H5a2 2 0 01-2-2z" fill="#f9d3e0" stroke="#1d1d1f" stroke-width="2" stroke-linejoin="round"/></svg>WORKS</a>
+  <a href="#profile" class="press"><svg viewBox="0 0 32 32"><path d="M7 3h13l6 6v20H7z" fill="#fff" stroke="#1d1d1f" stroke-width="2" stroke-linejoin="round"/><path d="M20 3v6h6M11 15h10M11 19h10M11 23h6" stroke="#1d1d1f" stroke-width="2" stroke-linecap="round" fill="none"/></svg>PROFILE</a>
+  <span class="sep"></span>
+  <button class="press" id="trash"><svg viewBox="0 0 32 32"><path d="M8 10h16l-2 18H10z" fill="#fff" stroke="#1d1d1f" stroke-width="2" stroke-linejoin="round"/><path d="M6 10h20M13 10V6h6v4M14 15v9M18 15v9" stroke="#1d1d1f" stroke-width="2" stroke-linecap="round"/></svg>TRASH</button>
+</nav>
+
+<!-- ポップアップ -->
+<style>
+#modal{position:fixed;inset:0;z-index:80;display:none;place-items:center;background:rgba(29,29,31,.25);padding:16px}
+#modal.on{display:grid}
+#modal .note{width:min(380px,100%);margin:0;animation:pop .35s cubic-bezier(.2,1.3,.4,1)}
+#mbody{padding:18px 20px 20px;text-align:center}
+#mbody .qr{width:190px;margin:4px auto 8px;border:var(--line);padding:8px;background:#fff}
+#mbody .qr svg{display:block;width:100%;height:auto}
+#mbody ul{list-style:none;margin:0;padding:0;text-align:left;font-size:14px}
+#mbody li{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px dashed var(--ink)}
+#mbody li s{color:var(--sub)}
+#toast{position:fixed;left:50%;bottom:100px;transform:translate(-50%,16px);background:#fff;border:var(--line);font-weight:700;font-size:14px;padding:8px 18px;border-radius:99px;opacity:0;pointer-events:none;transition:.25s;z-index:95;white-space:nowrap}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+</style>
+<div id="modal" role="dialog" aria-modal="true" aria-labelledby="mtitle">
+  <div class="note"><div class="bnd"></div><div class="ntb"><span id="mtitle">☆</span><button class="x press" id="mclose" aria-label="閉じる">×</button></div><div id="mbody"></div></div>
+</div>
+<div id="toast" role="status"></div>
+
+<!-- スライドの中身（me:mo 説明資料） -->
+<template id="deckcss">section{padding:128px;background:#FFFDFE;color:#1D1D1F;font-family:'Noto Sans JP','Noto Sans CJK JP',Arial,sans-serif;display:flex;flex-direction:column}
+.body{flex:1;display:flex;flex-direction:column;justify-content:center}
+.band-t{position:absolute;left:0;top:0;width:1920px;height:28px;background:#F8DCE4}
+.band-b{position:absolute;left:0;top:1052px;width:1920px;height:28px;background:#F8DCE4}
+p{font-size:28px;line-height:1.55;margin:0;color:#4A4448}
+.label{display:inline-block;align-self:flex-start;border:2px solid #1D1D1F;padding:6px 18px 4px;font-family:'Montserrat',Arial,sans-serif;font-style:italic;font-weight:700;font-size:24px;color:#1D1D1F;margin:0;line-height:1.3}
+.ttl{font-family:'Fredoka',Arial,sans-serif;font-weight:700;color:#F7C8D5;-webkit-text-stroke:7px #1D1D1F;paint-order:stroke fill;text-shadow:7px 7px 0 #1D1D1F;letter-spacing:2px;line-height:1;margin:0}
+.head{display:flex;align-items:flex-end;gap:28px}
+.head h2{font-size:96px}
+.head p{font-size:32px;color:#4A4448;padding-bottom:10px}
+.cover{display:flex;align-items:center;justify-content:space-between;flex:1}
+.cover .mid{display:flex;flex-direction:column;align-items:center;width:900px}
+.cover .label{align-self:center}
+.logo{display:flex;align-items:center;gap:12px;margin-top:36px}
+.logo h1{font-size:190px}
+.colon{display:flex;flex-direction:column;gap:24px;padding-top:24px}
+.yomi{font-size:32px;color:#4A4448;margin-top:18px;letter-spacing:8px}
+.catch{font-size:52px;font-weight:700;color:#1D1D1F;line-height:1.35;margin-top:40px;text-align:center}
+.sub{font-size:28px;color:#4A4448;margin-top:14px;text-align:center}
+.cover .icon{width:120px;height:120px;border-radius:28px;border:2px solid #1D1D1F;margin-top:44px}
+.home{position:relative;width:300px;height:620px;border:3px solid #1D1D1F;border-radius:48px;background:linear-gradient(180deg,#FBE3EA,#FFFDFE);overflow:hidden;flex:none}
+.app{position:absolute;width:52px;height:52px;border-radius:14px;background:#FFFFFF;border:2px solid #E9DCE1}
+.memo-ic{position:absolute;left:108px;top:236px;width:84px;height:84px;border-radius:20px;border:2px solid #1D1D1F}
+.memo-lbl{position:absolute;left:70px;top:328px;width:160px;text-align:center;font-family:'Fredoka',Arial,sans-serif;font-weight:700;font-size:24px;color:#1D1D1F;margin:0}
+.dock{position:absolute;left:22px;top:520px;width:256px;height:76px;border-radius:28px;background:#FFFFFF;border:2px solid #E9DCE1}
+.phone{width:300px;height:620px;object-fit:cover;border:3px solid #1D1D1F;border-radius:48px;background:#FFFFFF;flex:none}
+.lead{font-size:30px;color:#1D1D1F;text-align:center}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-top:32px}
+.card{border:3px solid #1D1D1F;border-radius:20px;background:#FFFFFF;padding:28px;display:flex;flex-direction:column;gap:12px}
+.card .num{font-family:'Montserrat',Arial,sans-serif;font-style:italic;font-weight:800;font-size:24px;color:#1D1D1F;margin:0}
+.card h3{font-family:'Montserrat',Arial,sans-serif;font-style:italic;font-weight:800;font-size:36px;color:#1D1D1F;margin:0;line-height:1.1}
+.card .ja{font-size:24px;color:#4A4448;margin-top:-6px}
+.card .desc{font-size:24px;color:#1D1D1F;line-height:1.5}
+.card img{width:100%;height:300px;object-fit:cover;border:2px solid #1D1D1F;border-radius:14px}
+.step{border:2px dashed #1D1D1F;border-radius:14px;padding:14px 18px;background:#FDF1F4}
+.step .os{font-family:'Montserrat',Arial,sans-serif;font-style:italic;font-weight:800;font-size:24px;color:#1D1D1F}
+.step p{font-size:24px;color:#1D1D1F;line-height:1.45}
+.feat{display:flex;gap:56px;align-items:center}
+.feat .left{flex:1;display:flex;flex-direction:column;gap:24px}
+.cards{display:flex;gap:24px}
+.win{flex:1;border:3px solid #1D1D1F;border-radius:20px;overflow:hidden;background:#FFFFFF}
+.bar{display:flex;align-items:center;gap:12px;padding:10px 18px;border-bottom:3px solid #1D1D1F}
+.bar p{font-size:24px;color:#1D1D1F;margin:0}
+.addr{flex:1;height:22px;border:2px solid #1D1D1F;border-radius:999px;background:#FDF1F4}
+.win .in{padding:24px 28px 28px}
+.win h3{font-family:'Montserrat',Arial,sans-serif;font-style:italic;font-weight:800;font-size:36px;margin:0 0 12px;color:#1D1D1F}
+.win ul{margin:0;padding-left:32px}
+.win li{font-size:26px;line-height:1.5;color:#1D1D1F;margin-bottom:6px}
+.boxed{background:#F7C8D5;border:3px solid #1D1D1F;border-radius:20px;padding:24px 32px;box-shadow:8px 8px 0 #1D1D1F}
+.boxed h3{font-size:32px;font-weight:700;margin:0;color:#1D1D1F}
+.boxed p{font-size:26px;color:#3A3236;margin-top:6px}
+.cmp{width:560px;flex:none;display:flex;flex-direction:column;gap:12px}
+.cmp img{width:560px;height:640px;object-fit:contain;border:3px solid #1D1D1F;border-radius:20px;background:#FFFFFF}
+.cap{font-size:24px;color:#4A4448}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px}
+.col{display:flex;flex-direction:column;gap:14px}
+.prob{border:2px solid #1D1D1F;border-radius:12px;padding:12px 22px;background:#FFFFFF}
+.prob p{font-size:26px;color:#1D1D1F}
+.prob.arrow{background:#FDF1F4}
+.state{margin-top:40px;text-align:center}
+.state h3{font-size:44px;font-weight:700;color:#1D1D1F;margin:0;line-height:1.35}
+.state p{font-size:28px;color:#3A3236;margin-top:10px}
+.modes{display:flex;justify-content:center;gap:96px}
+.mode{display:flex;flex-direction:column;align-items:center;gap:16px}
+.pair{display:flex;gap:24px}
+.pair img{width:230px;height:460px;object-fit:cover;border:3px solid #1D1D1F;border-radius:32px;background:#FFFFFF}
+.mode .label{align-self:center}
+.why{font-size:30px;color:#1D1D1F;text-align:center;margin-top:28px}
+.next{display:flex;justify-content:center;gap:16px;align-items:center;margin-top:24px}
+.pill{font-size:24px;color:#1D1D1F;border:2px solid #1D1D1F;border-radius:999px;padding:6px 22px;background:#FFFFFF;white-space:nowrap}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.rise{animation:rise .5s ease both}
+.d1{animation-delay:.15s}.d2{animation-delay:.3s}.d3{animation-delay:.45s}
+
+.top{display:flex;gap:96px;align-items:center;flex:1}
+.top .l{width:760px;display:flex;flex-direction:column;align-items:center;flex:none}
+.top .r{flex:1;display:flex;flex-direction:column;gap:18px}
+.top .logo h1{font-size:170px}
+.icons{display:flex;gap:48px;margin-top:40px}
+.ic{display:flex;flex-direction:column;align-items:center;gap:10px}
+.ic img{width:120px;height:120px;border-radius:28px;border:2px solid #1D1D1F}
+.ic p{font-size:24px;color:#1D1D1F}
+.row{display:flex;gap:22px;align-items:flex-start;border:3px solid #1D1D1F;border-radius:20px;background:#FFFFFF;padding:22px 26px}
+.row .no{font-family:'Montserrat',Arial,sans-serif;font-style:italic;font-weight:800;font-size:32px;color:#1D1D1F;width:56px;flex:none;margin:0}
+.row .tx{flex:1;display:flex;flex-direction:column;gap:4px}
+.row h3{font-family:'Montserrat',Arial,sans-serif;font-style:italic;font-weight:800;font-size:32px;color:#1D1D1F;margin:0;line-height:1.15}
+.row h3 span{font-family:'Noto Sans JP',Arial,sans-serif;font-style:normal;font-weight:700;font-size:24px;color:#4A4448}
+.row .tx p{font-size:24px;color:#1D1D1F;line-height:1.5}
+.inst{display:flex;gap:14px;margin-top:6px}
+.inst .step{flex:1;padding:10px 14px}
+.featrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.featrow .win .in{padding:18px 24px 20px}
+.featrow .win h3{font-size:30px;margin-bottom:8px}
+.featrow .win li{font-size:24px;margin-bottom:2px}
+.featrow .boxed{padding:20px 26px}
+.featrow .boxed h3{font-size:30px}
+.featrow .boxed p{font-size:24px}
+.apps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;margin-top:28px}
+.appbox{border:3px solid #1D1D1F;border-radius:24px;padding:22px 26px;display:flex;gap:24px;align-items:center}
+.appbox.w{background:#FDF1F4}
+.appbox.m{background:#1F2E4D;border-color:#1F2E4D}
+.appbox .shots{display:flex;gap:14px;flex:none}
+.appbox .shots img{height:330px;border:2px solid #1D1D1F;border-radius:20px;background:#FFFFFF}
+.appbox.m .shots img{border-color:#FBFCFE}
+.appbox .sp{width:165px;object-fit:cover}
+.appbox .cp{width:214px;object-fit:contain;background:#FFFFFF}
+.appbox .info{flex:1;display:flex;flex-direction:column;gap:12px}
+.appbox .info img{width:84px;height:84px;border-radius:20px;border:2px solid #1D1D1F}
+.appbox h3{font-size:32px;font-weight:700;color:#1D1D1F;margin:0;line-height:1.3}
+.appbox .info p{font-size:24px;color:#1D1D1F;line-height:1.5}
+.appbox.m h3,.appbox.m .info p{color:#FBFCFE}
+.appbox.m .info img{border-color:#FBFCFE}
+.story3 .two{gap:40px}
+.story3 .prob{padding:10px 20px}
+.story3 .prob p{font-size:24px}
+.story3 .state{margin-top:28px;padding:20px 32px}
+.story3 .state h3{font-size:40px}
+.story3 .state p{font-size:26px}
+.story3 .next{margin-top:28px}
+.top .l .label{align-self:center}
+.top .catch{font-size:46px;white-space:nowrap}
+
+.head h2.ttl{font-family:'Montserrat',Arial,sans-serif;font-style:italic;font-weight:800;color:#1D1D1F;-webkit-text-stroke:0;text-shadow:none;letter-spacing:0;font-size:88px}
+.logo .ttl{color:#FBE1E9}
+.boxed{background:#FCE8EE}
+.band-t,.band-b{background:#FBE7ED}
+.top .l .label{margin-top:28px}
+.next{flex-wrap:wrap;row-gap:12px}
+.next .pill{font-size:24px}
+
+.appbox h3.en-t{font-family:'Montserrat',Arial,sans-serif;font-style:italic;font-weight:800;font-size:40px;letter-spacing:.02em}
+.story3 .state p{font-size:24px;line-height:1.6;max-width:1400px;margin-left:auto;margin-right:auto;text-align:left}
+.foot-next{margin-top:20px;justify-content:flex-start}
+
+.grp2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:56px}
+.gblk{display:flex;flex-direction:column;gap:22px}
+.gl{font-family:'Montserrat',Arial,sans-serif;font-style:italic;font-weight:800;font-size:28px;color:#1D1D1F;text-align:center;border:2px solid #1D1D1F;padding:6px 0;margin:0;line-height:1.3}
+.gl span{font-family:'Noto Sans JP',Arial,sans-serif;font-style:normal;font-weight:500;font-size:24px}
+.gl.w{background:#FCE8EE}.gl.m{background:#1F2E4D;color:#FBFCFE;border-color:#1F2E4D}
+.trio{display:flex;justify-content:space-between}
+.col6{position:relative;width:250px;display:flex;flex-direction:column;align-items:center}
+.co6{width:250px;height:52px;display:flex;align-items:center;justify-content:center;gap:8px;margin:0 0 22px;font-size:24px;font-weight:700;color:#1D1D1F;background:#FFFFFF;border:2px solid #1D1D1F;line-height:1;box-sizing:border-box;white-space:nowrap}
+.co6.w{background:#FCE8EE}.co6.m{background:#EEF2F8}
+.co6 svg{flex:none}
+.ph6{width:250px;height:500px;object-fit:cover;border:3px solid #1D1D1F;border-radius:30px;background:#FFFFFF;display:block;box-sizing:border-box}
+.link6{position:absolute;left:0;top:0;pointer-events:none;overflow:visible}
+.t6{font-size:26px;font-weight:700;color:#1D1D1F;margin-top:18px;text-align:center;line-height:1.3}
+.t6 span{font-family:'Montserrat',Arial,sans-serif}
+.d6{font-size:22px;line-height:1.5;color:#4A4448;text-align:center;margin-top:6px}
+.namebox{display:flex;align-items:center;gap:16px;margin-top:14px}
+.namebox p{font-size:26px;color:#1D1D1F}
+.logo .ttl{color:#1D1D1F;font-family:'Montserrat',Arial,sans-serif;font-style:italic;font-weight:800;-webkit-text-stroke:0;text-shadow:none;letter-spacing:-.01em}
+.top .logo{gap:6px}.top .logo .colon{gap:18px;padding-top:44px}.top .logo .colon svg:first-child{transform:translateX(8px)}
+.two2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:40px;row-gap:12px;align-items:stretch}
+.two2 .label{margin-bottom:2px}
+.two2 .prob{display:flex;align-items:center;padding:10px 20px}
+.two2 .prob p{font-size:24px;color:#1D1D1F}
+.story3 .namebox{margin-top:18px}
+.story3 .body{justify-content:center;gap:0}
+.two2 .label{justify-self:start;align-self:end}
+.story3 .two2{margin-top:26px}
+.label .ja{font-family:'Noto Sans JP','Noto Sans CJK JP',sans-serif;font-style:normal;font-weight:700;font-size:22px}
+</template>
+<template class="slide"><section id="cover" data-transition="fade">
+<div class="band-t"></div>
+<div class="band-b"></div>
+<div class="top">
+<div class="l">
+<div class="logo"><h1 class="ttl">me</h1><div class="colon"><svg width="34" height="31" viewBox="0 0 24 22" aria-label="ハート"><path d="M12 20.5s-7.5-4.6-9.6-9.2C.9 7.9 3 4.5 6.4 4.5c2.1 0 3.6 1.2 4.6 2.7 1-1.5 2.5-2.7 4.6-2.7 3.4 0 5.5 3.4 4 6.8-2.1 4.6-7.6 9.2-7.6 9.2z" fill="#1D1D1F"/></svg><svg width="34" height="31" viewBox="0 0 24 22" aria-label="ハート"><path d="M12 20.5s-7.5-4.6-9.6-9.2C.9 7.9 3 4.5 6.4 4.5c2.1 0 3.6 1.2 4.6 2.7 1-1.5 2.5-2.7 4.6-2.7 3.4 0 5.5 3.4 4 6.8-2.1 4.6-7.6 9.2-7.6 9.2z" fill="#1D1D1F"/></svg></div><h1 class="ttl">mo</h1></div>
+<p class="yomi">ミーモ</p>
+<p class="label">☆ APP CONCEPT</p>
+<p class="catch rise">昨日より、ちょっと好きな自分へ。</p>
+<p class="sub rise d1">自分磨きを、こっそり応援するWebアプリ</p>
+<div class="icons rise d2">
+<div class="ic"><img src="img/memo/icon-w.png" alt="女性版のアプリアイコン。薄ピンクの地に黒いme:、コロンはハート"><p>女性版</p></div>
+<div class="ic"><img src="img/memo/icon-m.png" alt="男性版のアプリアイコン。紺の地に白いme:"><p>男性版</p></div>
+</div>
+</div>
+<div class="r">
+<p class="label">☆ <span class="ja">ミーモとは？</span></p>
+<p class="lead" style="text-align:left">コスメの使用期限と、顔の変化を、自分だけでこっそり記録できるWebアプリです。</p>
+<div class="row rise"><p class="no">01</p><div class="tx"><h3>COSMEMO <span>コスメの管理</span></h3><p>持っているコスメの使用期限を自動で計算。使い切りやほしいものもメモ。</p></div></div>
+<div class="row rise d1"><p class="no">02</p><div class="tx"><h3>FACELOG <span>顔の記録</span></h3><p>顔を記録して、前の自分と2枚並べてくらべられる。</p></div></div>
+<div class="row rise d2"><p class="no">03</p><div class="tx"><h3>INSTALL <span>ホーム画面に追加</span></h3><p>ホーム画面に追加すると、アプリのように使えるWebアプリ（PWA）です。</p>
+<div class="inst"><div class="step"><p class="os">iPhone</p><p>Safari → 共有 →「ホーム画面に追加」</p></div><div class="step"><p class="os">Android</p><p>Chrome → メニュー →「ホーム画面に追加」</p></div></div></div></div>
+</div>
+</div>
+<aside>表紙とミーモとは？。キャッチコピーは仮。</aside>
+</section>
+</template>
+<template class="slide"><section id="features" data-transition="fade">
+<div class="band-t"></div>
+<div class="band-b"></div>
+<div class="head"><h2 class="ttl">Features</h2><p>できること</p></div>
+<div class="body">
+<div class="featrow">
+<div class="win rise"><div class="bar"><p>☆</p><div class="addr"></div></div><div class="in"><h3>COSMEMO</h3>
+<ul><li>期限を自動で計算</li><li>期限切れがひと目でわかる</li><li>使い切ったコスメや、ほしいコスメもメモできる</li></ul></div></div>
+<div class="win rise d1"><div class="bar"><p>☆</p><div class="addr"></div></div><div class="in"><h3>FACELOG</h3>
+<ul><li>写真＋気になるパーツで記録</li><li>前の自分と2枚でくらべる</li><li>気になるパーツにコメントできる</li></ul></div></div>
+<div class="boxed rise d2"><h3>自分に合うコスメがわかる</h3><p>顔の記録に、その日使ったコスメを残せる。調子がいい日のコスメを見返して、自分に合うスキンケアやメイクを見つけられる。</p></div>
+</div>
+<div class="apps">
+<div class="appbox w rise d2"><div class="shots"><img class="sp" src="img/memo/w-cosme.jpg" alt="女性版のCOSMEMO画面"><img class="cp" src="img/memo/w-compare.jpg" alt="女性版のFACELOGで7日前と今日の顔を2枚並べた画面"></div>
+<div class="info"><img src="img/memo/icon-w.png" alt="女性版のアプリアイコン"><h3 class="en-t">for WOMEN</h3></div></div>
+<div class="appbox m rise d3"><div class="shots"><img class="sp" src="img/memo/m-cosme.jpg" alt="男性版のCOSMEMO画面"><img class="cp" src="img/memo/m-compare.jpg" alt="男性版のFACELOGで7日前と今日の顔を2枚並べた画面"></div>
+<div class="info"><img src="img/memo/icon-m.png" alt="男性版のアプリアイコン"><h3 class="en-t">for MEN</h3></div></div>
+</div>
+</div>
+<aside>できることと、2つのアプリ。データはそれぞれ別々。</aside>
+</section>
+</template>
+<template class="slide"><section id="inside" data-transition="fade">
+<div class="band-t"></div>
+<div class="band-b"></div>
+<div class="head"><h2 class="ttl">Inside</h2><p>アプリの中身</p></div>
+<div class="body">
+<div class="grp2">
+<div class="gblk"><p class="gl w">☆ COSMEMO <span>（女性版の画面）</span></p><div class="trio"><div class="col6 rise"><p class="co6 w"><svg width="27" height="25" viewBox="0 0 24 22" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.6-9.2C.9 7.9 3 4.5 6.4 4.5c2.1 0 3.6 1.2 4.6 2.7 1-1.5 2.5-2.7 4.6-2.7 3.4 0 5.5 3.4 4 6.8-2.1 4.6-7.6 9.2-7.6 9.2z" fill="#E57B9C" stroke="#1D1D1F" stroke-width="1.2"/></svg>期限切れの数</p><img class="ph6" src="img/memo/w-list.jpg" alt="女性版COSMEMOの一覧画面。写真つきのコスメが並び、期限切れの数が上に出ている"><svg class="link6" width="250" height="574" viewBox="0 0 250 574" aria-hidden="true"><g transform="translate(29 224) scale(1.5)"><path d="M12 20.5s-7.5-4.6-9.6-9.2C.9 7.9 3 4.5 6.4 4.5c2.1 0 3.6 1.2 4.6 2.7 1-1.5 2.5-2.7 4.6-2.7 3.4 0 5.5 3.4 4 6.8-2.1 4.6-7.6 9.2-7.6 9.2z" fill="#E57B9C" stroke="#FFFFFF" stroke-width="1.8"/></g></svg><p class="t6"><span>①</span> 一覧</p><p class="d6">写真つきで、<br>期限がひと目でわかる</p></div><div class="col6 rise"><p class="co6 w"><svg width="27" height="25" viewBox="0 0 24 22" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.6-9.2C.9 7.9 3 4.5 6.4 4.5c2.1 0 3.6 1.2 4.6 2.7 1-1.5 2.5-2.7 4.6-2.7 3.4 0 5.5 3.4 4 6.8-2.1 4.6-7.6 9.2-7.6 9.2z" fill="#E57B9C" stroke="#1D1D1F" stroke-width="1.2"/></svg>期限を自動計算</p><img class="ph6" src="img/memo/w-add.jpg" alt="女性版COSMEMOの登録画面。開封日と期限の目安から使用期限が表示されている"><svg class="link6" width="250" height="574" viewBox="0 0 250 574" aria-hidden="true"><g transform="translate(107 330) scale(1.5)"><path d="M12 20.5s-7.5-4.6-9.6-9.2C.9 7.9 3 4.5 6.4 4.5c2.1 0 3.6 1.2 4.6 2.7 1-1.5 2.5-2.7 4.6-2.7 3.4 0 5.5 3.4 4 6.8-2.1 4.6-7.6 9.2-7.6 9.2z" fill="#E57B9C" stroke="#FFFFFF" stroke-width="1.8"/></g></svg><p class="t6"><span>②</span> 登録</p><p class="d6">種類を選ぶと、<br>期限を自動で計算</p></div><div class="col6 rise"><p class="co6 w"><svg width="27" height="25" viewBox="0 0 24 22" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.6-9.2C.9 7.9 3 4.5 6.4 4.5c2.1 0 3.6 1.2 4.6 2.7 1-1.5 2.5-2.7 4.6-2.7 3.4 0 5.5 3.4 4 6.8-2.1 4.6-7.6 9.2-7.6 9.2z" fill="#E57B9C" stroke="#1D1D1F" stroke-width="1.2"/></svg>使い切った数</p><img class="ph6" src="img/memo/w-used.jpg" alt="女性版COSMEMOのUSED画面。使い切ったコスメの数と一覧"><svg class="link6" width="250" height="574" viewBox="0 0 250 574" aria-hidden="true"><g transform="translate(6 228) scale(1.5)"><path d="M12 20.5s-7.5-4.6-9.6-9.2C.9 7.9 3 4.5 6.4 4.5c2.1 0 3.6 1.2 4.6 2.7 1-1.5 2.5-2.7 4.6-2.7 3.4 0 5.5 3.4 4 6.8-2.1 4.6-7.6 9.2-7.6 9.2z" fill="#E57B9C" stroke="#FFFFFF" stroke-width="1.8"/></g></svg><p class="t6"><span>③</span> USED・WANT</p><p class="d6">使い切った記録と、<br>おすすめメモ</p></div></div></div>
+<div class="gblk"><p class="gl m">☆ FACELOG <span>（男性版の画面）</span></p><div class="trio"><div class="col6 rise"><p class="co6 m"><svg width="27" height="25" viewBox="0 0 24 22" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.6-9.2C.9 7.9 3 4.5 6.4 4.5c2.1 0 3.6 1.2 4.6 2.7 1-1.5 2.5-2.7 4.6-2.7 3.4 0 5.5 3.4 4 6.8-2.1 4.6-7.6 9.2-7.6 9.2z" fill="#1F2E4D" stroke="#1D1D1F" stroke-width="1.2"/></svg>タップでコメント</p><img class="ph6" src="img/memo/m-log.jpg" alt="男性版FACELOGの記録画面。顔写真の上下にコメントが並び、ハートと線でつながっている"><svg class="link6" width="250" height="574" viewBox="0 0 250 574" aria-hidden="true"><g transform="translate(84 260) scale(1.5)"><path d="M12 20.5s-7.5-4.6-9.6-9.2C.9 7.9 3 4.5 6.4 4.5c2.1 0 3.6 1.2 4.6 2.7 1-1.5 2.5-2.7 4.6-2.7 3.4 0 5.5 3.4 4 6.8-2.1 4.6-7.6 9.2-7.6 9.2z" fill="#1F2E4D" stroke="#FFFFFF" stroke-width="1.8"/></g></svg><p class="t6"><span>④</span> 記録</p><p class="d6">気になるパーツに<br>コメントできる</p></div><div class="col6 rise"><p class="co6 m"><svg width="27" height="25" viewBox="0 0 24 22" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.6-9.2C.9 7.9 3 4.5 6.4 4.5c2.1 0 3.6 1.2 4.6 2.7 1-1.5 2.5-2.7 4.6-2.7 3.4 0 5.5 3.4 4 6.8-2.1 4.6-7.6 9.2-7.6 9.2z" fill="#1F2E4D" stroke="#1D1D1F" stroke-width="1.2"/></svg>コメントした場所</p><img class="ph6" src="img/memo/m-list.jpg" alt="男性版FACELOGの一覧画面。日付ごとの顔写真が並んでいる"><svg class="link6" width="250" height="574" viewBox="0 0 250 574" aria-hidden="true"><g transform="translate(164 219) scale(1.5)"><path d="M12 20.5s-7.5-4.6-9.6-9.2C.9 7.9 3 4.5 6.4 4.5c2.1 0 3.6 1.2 4.6 2.7 1-1.5 2.5-2.7 4.6-2.7 3.4 0 5.5 3.4 4 6.8-2.1 4.6-7.6 9.2-7.6 9.2z" fill="#1F2E4D" stroke="#FFFFFF" stroke-width="1.8"/></g></svg><p class="t6"><span>⑤</span> 一覧</p><p class="d6">顔の記録が<br>日付ごとに並ぶ</p></div><div class="col6 rise"><p class="co6 m"><svg width="27" height="25" viewBox="0 0 24 22" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.6-9.2C.9 7.9 3 4.5 6.4 4.5c2.1 0 3.6 1.2 4.6 2.7 1-1.5 2.5-2.7 4.6-2.7 3.4 0 5.5 3.4 4 6.8-2.1 4.6-7.6 9.2-7.6 9.2z" fill="#1F2E4D" stroke="#1D1D1F" stroke-width="1.2"/></svg>期間をワンタップ</p><img class="ph6" src="img/memo/m-cmp.jpg" alt="男性版FACELOGのくらべる画面。7日前と今日の顔写真が2枚並んでいる"><svg class="link6" width="250" height="574" viewBox="0 0 250 574" aria-hidden="true"><g transform="translate(100 195) scale(1.5)"><path d="M12 20.5s-7.5-4.6-9.6-9.2C.9 7.9 3 4.5 6.4 4.5c2.1 0 3.6 1.2 4.6 2.7 1-1.5 2.5-2.7 4.6-2.7 3.4 0 5.5 3.4 4 6.8-2.1 4.6-7.6 9.2-7.6 9.2z" fill="#1F2E4D" stroke="#FFFFFF" stroke-width="1.8"/></g></svg><p class="t6"><span>⑥</span> くらべる</p><p class="d6">2枚並べて、<br>変化をチェック</p></div></div></div>
+</div>
+</div>
+<aside>アプリの中身。COSMEMOは女性版、FACELOGは男性版の画面。</aside>
+</section>
+</template>
+<template class="slide"><section id="story" class="story3" data-transition="fade">
+<div class="band-t"></div>
+<div class="band-b"></div>
+<div class="head"><h2 class="ttl">Story</h2><p>作った理由と、これから</p></div>
+<div class="namebox"><p class="label">☆ NAME</p><p>me:mo（ミーモ）＝「me（わたし）」の「memo」。自分だけのメモ帳、という意味です。</p></div>
+<div class="body">
+<div class="two2">
+<p class="label">☆ COSMEMO<span class="ja">のきっかけ</span></p><p class="label">☆ FACELOG<span class="ja">のきっかけ</span></p>
+<div class="prob rise"><p>私も友達も、使っていないコスメがたくさん。捨てどきがわからない</p></div><div class="prob rise"><p>韓国では、アイドルがカメラに撮られ続けるうちに、どんどん垢抜けていくことを「カメラマッサージ」と言う</p></div>
+<div class="prob rise d1"><p>衛生管理が大事なカラコンやマスカラも、いつ開けたか忘れがち</p></div><div class="prob rise d1"><p>ネットには「垢抜けアドバイスください」と相談する流れもある</p></div>
+<div class="prob rise d2"><p>お気に入りだけでも期限を知りたい。断捨離もしやすくなる</p></div><div class="prob arrow rise d2"><p>でも、自分の顔を人に見せるのはちょっと勇気がいる。だから、自分だけでこっそりカメラマッサージできるように</p></div>
+</div>
+<div class="boxed state rise d3"><h3>自分のコンプレックスを知っているのは、自分だけでいい。</h3><p>SNSでは「ルッキズムがしんどい」という声も多いけれど、見た目を気にする空気は、なかなかなくならない。垢抜けたいと思っている人は、女性だけでなく、男性にもきっと多いはず。だから、誰にも見せなくていい場所で、そっと自分磨きを応援したいと思って作りました。</p></div>
+</div>
+<div class="next foot-next rise d3"><p class="label">☆ NEXT</p><p class="pill">期限が近づいたら、通知でお知らせする機能を作ってみたい</p><p class="pill">バーコードを読み取るだけで、コスメを登録できるようにしたい</p></div>
+<aside>作った理由と今後の展望。</aside>
+</section>
+</template>
+
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script>
+{
+const QR={w:{name:"me:mo for WOMEN",url:"https://lion-240.github.io/memo/women/"},m:{name:"me:mo for MEN",url:"https://lion-240.github.io/memo/men/"}};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const star=(st)=>`<svg class="star" style="${st}" viewBox="0 0 100 100"><use href="#st" fill="#fff4cf" stroke="#1d1d1f" stroke-width="5"/></svg>`;
+const BTN={app:'アプリを開く ↗',game:'ゲームであそぶ ↗',site:'サイトを見る ↗'};
+let no=1;
+const card=(w,key)=>{
+  no++;const n=String(no).padStart(2,'0');
+  const soon=w.button==='soon'||!w.url;
+  QR[key]={name:w.name,url:w.url};
+  const pic=w.thumb?`<img src="${esc(w.thumb)}" alt="${esc(w.name)}のサムネイル">`:`<div class="ph"><div><b>${esc(w.name)}</b><small>16:9 THUMBNAIL</small></div></div>`;
+  const bar=`<div class="wbar"><span>☆</span><span class="t">${esc(w.name)}</span><span class="addr"></span></div>`;
+  const ctrl=`<div class="ctrl"><span>▶</span><span class="ln"></span><i></i><i class="o"></i></div>`;
+  const win=!soon?`<a class="win press" href="${esc(w.url)}" target="_blank" rel="noopener">${bar}<div class="shot">${pic}<div class="hov"><span>クリックで開く ↗</span></div></div>${ctrl}</a>`
+    :`<div class="win">${bar}<div class="shot">${pic}</div>${ctrl}</div>`;
+  const btns=soon?`<div class="open"><span class="btn" aria-disabled="true">ただいま制作中</span></div>`
+    :`<div class="open"><a class="btn main press" href="${esc(w.url)}" target="_blank" rel="noopener">${BTN[w.button]||BTN.app}</a><button class="btn qr press" data-qr="${key}">QR</button></div>`;
+  return `<article class="card pop${soon?' soon':''}"><div class="bnd"></div><div class="chd"><span></span><h3 class="en">No.${n} ／ ${esc(w.en)}</h3><span class="badge">L</span></div>${win}<div class="info">${star(no%2?'left:14px;top:10px;transform:rotate(-12deg)':'right:14px;top:10px;transform:rotate(12deg)')}<span class="tag">${esc(w.tag)}</span><h4>${esc(w.name)}</h4><p class="sub">${esc(w.sub)}</p><p class="d">${esc(w.note)}</p></div>${btns}<div class="bnd"></div></article>`;
+};
+const render=data=>{
+  const secs=data.sections||[];
+  document.getElementById('cats').innerHTML=secs.map(c=>`<a class="press" href="#cat-${esc(c.id)}">${esc(c.en)}</a>`).join('');
+  document.getElementById('sections').innerHTML=secs.map((c,ci)=>`<section class="cat" id="cat-${esc(c.id)}"><h3 class="en">${esc(c.en)}<small>${esc(c.ja)}</small><span>${(c.items||[]).length} works</span></h3><div class="grid">${(c.items||[]).map((w,i)=>card(w,ci+'-'+i)).join('')}</div></section>`).join('');
+  document.querySelectorAll('.grid').forEach(g=>[...g.children].forEach((el,i)=>el.style.animationDelay=(i%3)*.08+'s'));
+  if(opened)document.querySelectorAll('#sections .pop').forEach(el=>io.observe(el));
+};
+fetch('works.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(render).catch(()=>{document.getElementById('sections').innerHTML='<p style="text-align:center;color:var(--sub)">作品リスト（works.json）を読みこめませんでした。ページを開き直してください。</p>'});
+
+/* 壁紙の星 */
+const deco=[[3,9,40,0],[93,6,30,1.3],[95,30,38,.6],[2,52,34,3.1],[94,60,28,1.8],[4,82,30,2.2],[92,86,36,.3],[20,97,26,4]];
+document.getElementById('deco').innerHTML=deco.map(([x,y,w,d],i)=>`<svg viewBox="0 0 100 100" style="left:${x}%;top:${y}%;--w:${w}px;--d:${d}s;--r:${i%2?12:-14}deg"><use href="#st" fill="#fff4cf" stroke="#1d1d1f" stroke-width="5" stroke-linejoin="round"/></svg>`).join('');
+
+/* スライド（shadow DOM で資料をそのまま表示） */
+const css=document.getElementById('deckcss').innerHTML;
+const base='section{width:1920px;height:1080px;position:relative;box-sizing:border-box;overflow:hidden}aside{display:none}*{box-sizing:border-box}';
+const slides=document.getElementById('slides');
+const tpls=[...document.querySelectorAll('template.slide')];
+tpls.forEach(t=>{const f=document.createElement('div');f.className='sf';const h=document.createElement('div');h.className='host';f.appendChild(h);slides.appendChild(f);const r=h.attachShadow({mode:'open'});r.innerHTML=`<style>${base}${css}</style>`+t.innerHTML;});
+const fit=()=>document.querySelectorAll('.sf').forEach(f=>{f.firstChild.style.transform=`scale(${f.clientWidth/1920})`});
+new ResizeObserver(fit).observe(slides);fit();
+const sd=document.getElementById('sdots');sd.innerHTML=tpls.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('')+`<span id="pg">1 / ${tpls.length}</span>`;
+const dots=[...sd.querySelectorAll('i')],pg=document.getElementById('pg'),readok=document.getElementById('readok');const seen=new Set([0]);
+const cur=()=>Math.round(slides.scrollLeft/slides.clientWidth);
+const go=d=>slides.scrollTo({left:Math.max(0,Math.min(tpls.length-1,cur()+d))*slides.clientWidth,behavior:'smooth'});
+document.getElementById('prev').addEventListener('click',()=>go(-1));
+document.getElementById('next').addEventListener('click',()=>go(1));
+slides.addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1)});
+slides.addEventListener('scroll',()=>{const i=cur();dots.forEach((d,j)=>d.classList.toggle('on',j===i));pg.textContent=`${i+1} / ${tpls.length}`;seen.add(i);if(seen.size===tpls.length)readok.textContent='♡ 読んでくれてありがとう！ STEP 2 でアプリを使ってみてください'},{passive:true});
+
+/* 音 */
+let soundOn=true,ac=null;
+try{if(localStorage.getItem('lion240-sound')==='off')soundOn=false}catch(e){}
+const snd=document.getElementById('snd');
+const setBtn=()=>{snd.setAttribute('aria-pressed',soundOn);snd.textContent=soundOn?'♪ ON':'♪ OFF'};setBtn();
+const click=()=>{if(!soundOn)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.setValueAtTime(1900,t);o.frequency.exponentialRampToValueAtTime(900,t+.05);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.35,t+.004);g.gain.exponentialRampToValueAtTime(.0001,t+.07);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.08)}catch(e){}};
+snd.addEventListener('click',()=>{soundOn=!soundOn;setBtn();try{localStorage.setItem('lion240-sound',soundOn?'on':'off')}catch(e){}click()});
+document.addEventListener('pointerdown',e=>{if(e.target.closest('a,button')&&!e.target.closest('#snd'))click()});
+
+/* トースト・ポップアップ */
+const toast=document.getElementById('toast');let tt;
+const say=m=>{toast.textContent=m;toast.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('on'),1900)};
+const modal=document.getElementById('modal'),mbody=document.getElementById('mbody'),mtitle=document.getElementById('mtitle');
+const openM=(t,html)=>{mtitle.textContent=t;mbody.innerHTML=html;modal.classList.add('on')};
+const closeM=()=>modal.classList.remove('on');
+document.getElementById('mclose').addEventListener('click',closeM);
+modal.addEventListener('click',e=>{if(e.target===modal)closeM()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeM()});
+const qrSvg=url=>{try{const q=qrcode(0,'M');q.addData(url);q.make();return q.createSvgTag({cellSize:4,margin:2,scalable:true})}catch(e){return '<p>QRコードを表示できませんでした</p>'}};
+
+const hello=document.getElementById('hello');
+document.getElementById('lbadge').addEventListener('click',e=>{e.stopPropagation();hello.classList.toggle('on')});
+document.addEventListener('click',e=>{
+  if(!e.target.closest('#hello,#lbadge'))hello.classList.remove('on');
+  const q=e.target.closest('[data-qr]');
+  if(q){const w=QR[q.dataset.qr];openM(`☆ ${w.name}`,`<div class="qr">${qrSvg(w.url)}</div><p style="margin:0;font-size:14px">スマホで読み取ると、そのまま開けます</p>`);return}
+  const x=e.target.closest('[data-x]');
+  if(x){const w=x.closest('.note');w.classList.remove('shake');void w.offsetWidth;w.classList.add('shake');say('閉じないで〜！')}
+  if(e.target.closest('.soon'))say('ただいま制作中です');
+});
+
+/* ゴミ箱 */
+const old=[["いざメモ","ぽけぽち"],["麺帳","すすログ"],["しぬほどわかる麻雀","むちゃわかる麻雀"],["COS♡MEMO ＋ FACELOG","me:mo"],["特技爆増委員会","クソ特技爆増委員会"]];
+document.getElementById('trash').addEventListener('click',()=>openM('☆ ボツ名前フォルダ',`<p style="margin:0 0 10px;font-size:14px">作品たちの、むかしの名前です。</p><ul>${old.map(([a,b])=>`<li><s>${esc(a)}</s><span>→</span><b>${esc(b)}</b></li>`).join('')}</ul>`));
+
+/* 円周率 */
+const PI='3.14159265358979323846264338327950288419716939937510582097494459230781640628620899862803482534211706798214808651328230664709384460955058223172535940812848111745028410270193852110555964462294895493';
+const piEl=document.getElementById('pi');let piT=null;
+document.getElementById('pibtn').addEventListener('click',()=>{clearInterval(piT);let n=0;piEl.textContent='';piT=setInterval(()=>{n+=2;piEl.textContent=PI.slice(0,n);if(n>=PI.length){clearInterval(piT);piEl.textContent=PI+'…まだ言えます'}},30)});
+
+/* フグ */
+const fugu=document.getElementById('fugu');let fT;
+fugu.addEventListener('click',()=>{fugu.classList.add('puff');clearTimeout(fT);fT=setTimeout(()=>fugu.classList.remove('puff'),1600)});
+
+/* 時計 */
+const clock=document.getElementById('clock');
+const tick=()=>{const d=new Date();clock.textContent=`${d.getHours()}:${String(d.getMinutes()).padStart(2,'0')}`};tick();setInterval(tick,15000);
+
+/* ぽんっと開く＋起動画面 */
+var io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('on');io.unobserve(x.target)}}),{threshold:.08});
+const boot=document.getElementById('boot'),meter=document.getElementById('meter'),pct=document.getElementById('pct');
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+var opened=false;
+const open=()=>{boot.classList.add('out');if(!opened){opened=true;setTimeout(()=>{fit();document.querySelectorAll('.pop').forEach(el=>io.observe(el))},150)}};
+const dur=reduce?200:1600,t0=performance.now();
+const step=now=>{const p=Math.min(100,Math.round(((now-t0)/dur)**.8*100));meter.style.width=p+'%';pct.textContent=p;if(p<100)requestAnimationFrame(step);else setTimeout(open,250)};
+requestAnimationFrame(step);
+boot.addEventListener('click',open);
+}
+</script>
+</body>
+</html>

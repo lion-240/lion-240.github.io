@@ -1,0 +1,115 @@
+{
+  "sections": [
+    {
+      "id": "app",
+      "en": "App",
+      "ja": "アプリ",
+      "items": [
+        {
+          "en": "Skill Boost",
+          "name": "クソ特技爆増委員会",
+          "sub": "SKILL BOOST COMMITTEE",
+          "tag": "#APP",
+          "note": "練習すれば絶対できる特技を、毎日ちょっとずつ増やすアプリ。",
+          "url": "https://lion-240.github.io/tokugi-bakuzou/",
+          "thumb": "img/thumbs/tokugi.jpg",
+          "button": "app"
+        },
+        {
+          "en": "Poke Pochi",
+          "name": "ぽけぽち",
+          "sub": "POKEPOCHI",
+          "tag": "#APP",
+          "note": "いざという時の「常識」を、ポケットでぽちっと確認できるアプリ。",
+          "url": "https://lion-240.github.io/pokepochi/",
+          "thumb": "img/thumbs/pokepochi.jpg",
+          "button": "app"
+        },
+        {
+          "en": "Susu Log",
+          "name": "すすログ",
+          "sub": "RAMEN LOG",
+          "tag": "#APP",
+          "note": "食べたラーメンを記録して、ちょっとずつ詳しくなれるアプリ。",
+          "url": "https://lion-240.github.io/susulog/",
+          "thumb": "img/thumbs/susulog.jpg",
+          "button": "app"
+        },
+        {
+          "en": "Angel's Footprints",
+          "name": "天使の足跡",
+          "sub": "ANGEL'S FOOTPRINTS",
+          "tag": "#APP",
+          "note": "いつか来る日のために、わたしらしいお見送りを気軽に残しておけるメモ。",
+          "url": "https://lion-240.github.io/tenshi-no-ashiato/",
+          "thumb": "img/thumbs/angel.jpg",
+          "button": "app"
+        }
+      ]
+    },
+    {
+      "id": "game",
+      "en": "Game",
+      "ja": "ゲーム",
+      "items": [
+        {
+          "en": "Let's make gyoza!",
+          "name": "ぎょうざをつくろう",
+          "sub": "LET'S MAKE GYOZA!",
+          "tag": "#GAME",
+          "note": "60秒で、ぎょうざを何こつくれる？ 矢印をおぼえて包む、ドット絵の脳トレゲーム。",
+          "url": "https://lion-240.github.io/gyoza/",
+          "thumb": "img/thumbs/gyoza.jpg",
+          "button": "game"
+        },
+        {
+          "en": "Protect your ears",
+          "name": "みみをまもれ！",
+          "sub": "PROTECT YOUR EARS",
+          "tag": "#GAME",
+          "note": "説明文は準備中です。",
+          "url": "https://lion-240.github.io/mimi-wo-mamore/",
+          "thumb": "",
+          "button": "game"
+        }
+      ]
+    },
+    {
+      "id": "web",
+      "en": "Web",
+      "ja": "サイト",
+      "items": [
+        {
+          "en": "Mahjong",
+          "name": "むちゃわかる麻雀",
+          "sub": "MAHJONG RULE BOOK",
+          "tag": "#WEB",
+          "note": "説明役のつもちゃんと覚える、はじめての麻雀ルールサイト。",
+          "url": "https://lion-240.github.io/mucha-wakaru-mahjong/",
+          "thumb": "img/thumbs/mahjong.jpg",
+          "button": "site"
+        },
+        {
+          "en": "Sports Rules",
+          "name": "これだけスポーツルール",
+          "sub": "COMING SOON",
+          "tag": "#COMING SOON",
+          "note": "サッカー・野球・ラグビーの「これだけ覚えればOK」をまとめる予定です。",
+          "url": "",
+          "thumb": "",
+          "button": "soon"
+        },
+        {
+          "en": "Nishikamakura",
+          "name": "西鎌倉二ヨンマル",
+          "sub": "WEB SITE",
+          "tag": "#WEBサイト制作",
+          "note": "西鎌倉のフレンチのお店のホームページを制作しました。",
+          "url": "https://maxi-mieux.com/",
+          "thumb": "",
+          "button": "site"
+        }
+      ]
+    }
+  ]
+}
