@@ -66,10 +66,21 @@ img{display:block;max-width:100%}
 .bootin h2{margin:12px 0 0;font-size:24px}
 .bootin h2 i{display:inline-block;width:1.2em;text-align:left;font-style:inherit}
 .pct{font:italic 700 13px "Montserrat";color:var(--sub);margin-top:2px}
+.snote{font:italic 700 11.5px "Montserrat";color:var(--sub);margin-top:8px;opacity:0;transition:opacity .4s}
+.snote.on{opacity:1}
+#wel{display:none;padding:24px 22px 22px;text-align:center}
+#boot.wel .bootin{display:none}#boot.wel #wel{display:block;animation:pop .5s cubic-bezier(.2,1.3,.4,1)}
+#wel img{width:100%;height:auto;margin:2px auto 6px}
+#wel h2{margin:4px 0 0;font:italic 900 34px/1.1 "Montserrat";letter-spacing:-.02em}
+#wel h2 svg{width:.8em;height:.72em;vertical-align:.02em;margin-left:.08em;animation:beat 1.2s ease-in-out infinite}
+@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.22)}30%{transform:scale(.96)}45%{transform:scale(1.12)}}
+#wel p{margin:6px 0 16px;font-size:13.5px;color:var(--sub)}
+#enter{border:var(--line);background:var(--pink);border-radius:99px;padding:8px 30px;font:italic 800 16px "Montserrat";box-shadow:3px 3px 0 var(--ink)}
+#enter:active,#enter.down{box-shadow:0 0 0 var(--ink)}
 .fly{position:absolute;bottom:40px;width:20px;opacity:0;animation:fly 2.4s ease-in var(--d) infinite}
 @keyframes fly{0%{opacity:0;transform:translateY(0) scale(.6)}20%{opacity:1}100%{opacity:0;transform:translateY(-120px) scale(1.1) rotate(var(--r))}}
 </style>
-<div id="boot" aria-hidden="true">
+<div id="boot">
   <div class="bootwin">
     <div class="tbar"><span class="dots"><svg><use href="#h"/></svg><svg><use href="#hl"/></svg><svg><use href="#hw"/></svg></span><span class="tt">lion240.exe</span><span class="sq"></span></div>
     <div class="bootin">
@@ -84,6 +95,13 @@ img{display:block;max-width:100%}
       </svg>
       <h2 class="en">Loading<i id="ldots"></i></h2>
       <div class="pct"><span id="pct">0</span>%</div>
+      <div class="snote" id="snote">tap for sound ♪</div>
+    </div>
+    <div id="wel">
+      <img src="img/logo.png" width="1400" height="451" alt="">
+      <h2>Welcome<svg viewBox="0.6 1.2 22.8 20.6"><use href="#hp" fill="#ef7fa6" stroke="#1d1d1f" stroke-width="1.5" stroke-linejoin="round"/></svg></h2>
+      <p>LION240 のポートフォリオへようこそ</p>
+      <button id="enter" class="press">ENTER ♡</button>
     </div>
   </div>
 </div>
@@ -132,6 +150,7 @@ main{position:relative}main>section,main>footer{position:relative;z-index:1}
 .hero{padding:clamp(20px,3.5vw,40px) 0 clamp(24px,3vw,36px);text-align:center}
 .hero h1{font-size:clamp(34px,5.4vw,58px);padding:0 .08em .06em;display:flex;flex-direction:column;align-items:center}
 .hero h1 span{white-space:nowrap}
+.hlogo{width:min(620px,92%);height:auto;margin:0 auto}
 .desk{display:flex;justify-content:center;flex-wrap:wrap;gap:clamp(10px,3vw,30px);margin-top:clamp(20px,3.5vw,34px)}
 .ico{display:grid;justify-items:center;gap:6px;width:96px;padding:10px 4px 8px;border-radius:14px;border:1.5px solid transparent}
 .ico:hover{background:rgba(255,255,255,.75);border-color:var(--ink)}
@@ -142,7 +161,7 @@ main{position:relative}main>section,main>footer{position:relative;z-index:1}
 </style>
 <section class="hero">
   <div class="wrap">
-    <h1 class="logo" aria-label="LION240 PORTFOLIO"><span>LION240</span><span>PORTFOLIO</span></h1>
+    <h1 class="logo"><img class="hlogo" src="img/logo.png" width="1400" height="451" alt="LION240 PORTFOLIO"></h1>
     <nav class="desk" aria-label="デスクトップ">
       <a class="ico press" href="#pickup"><img src="img/memo/icon-w.png" alt=""><span>me:mo</span></a>
       <a class="ico press" href="#works"><svg aria-hidden="true"><use href="#fold"/></svg><span>Works</span></a>
@@ -531,13 +550,28 @@ const boot=document.getElementById('boot'),hfill=document.getElementById('hfill'
 const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
 var opened=false;
 const open=()=>{if(opened)return;opened=true;boot.classList.add('out');setTimeout(()=>{document.querySelectorAll('.pop').forEach(el=>io.observe(el))},250)};
+/* ローディングの音：ハートが満ちるにつれて「ぽこ」の音が上がっていく → いっぱいで「きらん」 */
+const getAC=()=>{try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();return ac}catch(e){return null}};
+const tone=(f,at,len,vol,type)=>{const c=ac,o=c.createOscillator(),g=c.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f,at);o.frequency.exponentialRampToValueAtTime(f*1.04,at+len*.4);g.gain.setValueAtTime(.0001,at);g.gain.exponentialRampToValueAtTime(vol,at+.008);g.gain.exponentialRampToValueAtTime(.0001,at+len);o.connect(g).connect(c.destination);o.start(at);o.stop(at+len+.02)};
+const playing=()=>soundOn&&ac&&ac.state==='running';
+const SCALE=[523.25,587.33,659.25,783.99,880,1046.5,1174.66,1318.51,1567.98,1760];
+const poko=i=>{if(!playing())return;const t=ac.currentTime+.005;tone(SCALE[i],t,.16,.16);tone(SCALE[i]*2,t,.07,.04,'triangle')};
+const kiran=()=>{if(!playing())return;const t=ac.currentTime+.01;[1046.5,1318.51,1567.98,2093].forEach((f,i)=>{tone(f,t+i*.07,.5,.11);tone(f*2,t+i*.07,.25,.025,'triangle')})};
+const sparkle=()=>{if(!playing())return;const t=ac.currentTime+.01;[1567.98,2093,2637,3135.96,2637].forEach((f,i)=>tone(f,t+i*.05,.35,.07))};
+if(soundOn){const c=getAC();if(c&&c.state==='suspended')c.resume().catch(()=>{})}
+const snote=document.getElementById('snote');
+setTimeout(()=>{if(soundOn&&!opened&&!(ac&&ac.state==='running'))snote.classList.add('on')},500);
+const unlock=()=>{const c=getAC();if(c&&c.state!=='running')c.resume().then(()=>snote.classList.remove('on')).catch(()=>{})};
+boot.addEventListener('pointerdown',unlock);document.addEventListener('keydown',unlock,{once:true});
+let lastStep=-1;
+const welcome=()=>{boot.classList.add('wel');kiran();setTimeout(()=>document.getElementById('enter').focus({preventScroll:true}),100)};
+document.getElementById('enter').addEventListener('click',e=>{e.stopPropagation();unlock();sparkle();setTimeout(open,reduce?0:280)});
 const dur=reduce?300:2600,t0=performance.now();
 const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
 const step=now=>{const t=Math.min(1,(now-t0)/dur),p=Math.round(ease(t)*100);
-  hfill.setAttribute('y',(21.5-20*ease(t)).toFixed(2));pct.textContent=p;ldots.textContent='.'.repeat(1+Math.floor((now-t0)/350)%3);
-  if(t<1)requestAnimationFrame(step);else{bheart.classList.add('full');setTimeout(open,650)}};
+  hfill.setAttribute('y',(21.5-20*ease(t)).toFixed(2));pct.textContent=p;const k=Math.min(9,Math.floor(p/10));if(k>lastStep&&p>0){lastStep=k;poko(k)}ldots.textContent='.'.repeat(1+Math.floor((now-t0)/350)%3);
+  if(t<1)requestAnimationFrame(step);else{bheart.classList.add('full');setTimeout(welcome,650)}};
 requestAnimationFrame(step);
-boot.addEventListener('click',open);
 }
 </script>
 </body>
