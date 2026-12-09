@@ -6,35 +6,36 @@
       "ja": "アプリ",
       "items": [
         {
-          "en": "Skill Boost",
+          "en": "Skill Boost Committee",
           "name": "クソ特技爆増委員会",
           "sub": "SKILL BOOST COMMITTEE",
           "tag": "#APP",
-          "note": "練習すれば絶対できる特技を、毎日ちょっとずつ増やすアプリ。",
+          "note": "練習すれば絶対できるクソ特技を、毎日ちょっとずつ増やすアプリ。
+          クソ特技で、一世を風靡せよ。",
           "url": "https://lion-240.github.io/tokugi-bakuzou/",
           "thumb": "img/thumbs/tokugi.jpg",
           "button": "app",
           "made": "12/5〜12/8",
-          "old": "特技爆増委員会"
         },
         {
           "en": "Poke Pochi",
           "name": "ぽけぽち",
           "sub": "POKEPOCHI",
           "tag": "#APP",
-          "note": "いざという時の「常識」を、ポケットでぽちっと確認できるアプリ。",
+          "note": "「知らなかった」で、もう困らない。
+          いざというとき、ぽちっとできるおまもりアプリ。",
           "url": "https://lion-240.github.io/pokepochi/",
           "thumb": "img/thumbs/pokepochi.jpg",
           "button": "app",
           "made": "12/6〜12/9",
-          "old": "いざメモ"
         },
         {
           "en": "Susu Log",
           "name": "すすログ",
           "sub": "RAMEN LOG",
           "tag": "#APP",
-          "note": "食べたラーメンを記録して、ちょっとずつ詳しくなれるアプリ。",
+          "note": "- すすった数だけ、語れる一杯。
+          デフォから全マシまで、愛すべき一杯の記録。",
           "url": "https://lion-240.github.io/susulog/",
           "thumb": "img/thumbs/susulog.jpg",
           "button": "app",
@@ -46,7 +47,8 @@
           "name": "天使の足跡",
           "sub": "ANGEL'S FOOTPRINTS",
           "tag": "#APP",
-          "note": "いつか来る日のために、わたしらしいお見送りを気軽に残しておけるメモ。",
+          "note": "- いつか天使になる日のために。
+          わたしが残す、最後の足跡。",
           "url": "https://lion-240.github.io/tenshi-no-ashiato/",
           "thumb": "img/thumbs/angel.jpg",
           "button": "app",
@@ -65,7 +67,7 @@
           "name": "ぎょうざをつくろう",
           "sub": "LET'S MAKE GYOZA!",
           "tag": "#GAME",
-          "note": "60秒で、ぎょうざを何こつくれる？ 矢印をおぼえて包む、ドット絵の脳トレゲーム。",
+          "note": "60秒間、ただひたすらにぎょうざを包むゲーム。",
           "url": "https://lion-240.github.io/gyoza/",
           "thumb": "img/thumbs/gyoza.jpg",
           "button": "game",
@@ -77,7 +79,8 @@
           "name": "みみを守れ！",
           "sub": "PROTECT YOUR EARS",
           "tag": "#GAME",
-          "note": "音楽にノったミミちゃんが、こっそり音量を上げちゃう！「さげる」ボタンでメーターをちょうどいい音量にキープして、ミミちゃんの耳を守るゲームです。",
+          "note": "音楽に夢中なミミちゃんは、油断するとすぐに音量を上げちゃう。
+          ちょうどいい音量をキープする、ちいさな攻防戦。",
           "url": "https://lion-240.github.io/mimi-wo-mamore/",
           "thumb": "img/thumbs/mimi.jpg",
           "button": "game",
@@ -120,7 +123,7 @@
           "name": "西鎌倉二ヨンマル",
           "sub": "WEB SITE",
           "tag": "#WEBサイト制作",
-          "note": "西鎌倉のフレンチのお店のホームページを制作しました。",
+          "note": "西鎌倉のフレンチレストランのホームページを制作しました。",
           "url": "https://maxi-mieux.com/",
           "thumb": "img/thumbs/niyonmaru.jpg",
           "button": "site",
